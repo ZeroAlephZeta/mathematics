@@ -1,0 +1,299 @@
+---
+aliases:
+  - Section 4
+---
+### Problem 1
+
+Let $R$ be a ring, and let $\{I_{\alpha}\}_{\alpha\in A}$ be a family of ideals of $R$. We let
+$$\sum_{\alpha\in A}I_{\alpha}:=\left\{\sum_{\alpha\in A}r_{\alpha} \mid  r_{\alpha}\in I_{\alpha} \text{ and } r_{\alpha}=0 \text{ for all but finitely many } \alpha \right\}.$$
+Prove that $\sum_{\alpha}I_{\alpha}$ is an ideal of $R$ and that it is the smallest ideal containing all of the ideals $I_{\alpha}$.
+
+##### Solution
+
+Let $\sum r_{\alpha},\sum s_{\alpha}\in \sum I_{\alpha}$. Then $\sum r_{\alpha}+\sum s_{\alpha}=\sum(r_{\alpha}+s_{\alpha})$, since we can get this by a finite rearrangement and if $r_{\alpha}=0$, and $s_{\alpha}=0$ for all but finitely many $\alpha$, we see that $r_{\alpha}+s_{\alpha}=0$ for all but finitely many $\alpha$. Therefore $\sum(r_{\alpha}+s_{\alpha})\in \sum I_{\alpha}$.
+
+Suppose $\sum r_{\alpha}\in \sum I_{\alpha}$ and $s\in R$. Then $s r_{\alpha},r_{\alpha}s\in I_{\alpha}$ for all $\alpha\in A$ and $s r_{\alpha}=0$, $r_{\alpha}s=0$, for all but finitely many $\alpha\in A$. Therefore $s\left( \sum r_{\alpha} \right)=\sum sr_{\alpha}\in \sum I_{\alpha}$ and $\left( \sum r_{\alpha} \right)s=\sum r_{\alpha}s\in \sum I_{\alpha}$. We conclude that $\sum I_{\alpha}$ is also an ideal of $R$, and since for all $i_{\alpha}\in I_{\alpha}$, we define $$  r_{\lambda}\coloneqq \begin{cases}  i_{\alpha} & \text{if }\lambda=\alpha\\ 0 & \text{otherwise}  \end{cases}  $$
+and notice that $\sum r_\lambda = i_{\alpha}\in \sum I_{\alpha}$. Therefore $I_{\alpha}\subseteq \sum I_{\lambda}$ for all $\alpha\in A$, i.e. $\sum I_{\alpha}$ contains all the ideals $I_{\lambda}$. Suppse $J\subseteq R$ is an ideal containing all ideals $I_{\alpha}$. Then we see that all finite sums of elements of $I_{\alpha}$ belong to $J$. Since $\sum I_{\alpha}$ is the ideal of all such finite sums we conclude that $\sum I_{\alpha}\subseteq J$, and hence $\sum I_{\alpha}$ is the smallest ideal of $R$ containing all ideals $I_{\alpha}$.
+
+---
+
+### Problem 2
+
+Prove that the homomorphic image of a Noetherian ring is Noetherian. That is, prove that if $\varphi:R\rightarrow S$ is a surjective ring homomorphism and $R$ is Noetherian, then $S$ is Noetherian.
+
+##### Solution
+
+Since the image of any homomorphism is a quotient of the domain, we show that any quotient of a Noetherian ring is also Noetherian.
+
+Suppose $R$ is Noetherian with an ideal $I$. Let $\bar{J}\subseteq R /I$ be an ideal with preimage $J=\pi ^{-1}(\bar{J})$ being an ideal of $R$. Let $I=(a_{1},\dots,a_{m})$ (since $R$ is Noetherian), and since $J\supseteq I$, let $J=(a_{1},\dots,a_{m},b_{1},\dots,b_{n})$. We claim that $$  \bar{J}= (\bar{b}_{1},\dots ,\bar{b}_{n}).   $$
+Since $\pi(J)=\bar{J}$, clearly $\bar{b}_{i}=\pi(b_{i})\in \bar{J}$ for all $i\in \left\{ 1,\dots,n \right\}$. Also, if we have any $\bar{J}'\subseteq R /I$ ideal such that $\bar{b}_{i}\in \bar{J}'$ for all $i$, we know that $J\subseteq J'=\pi ^{-1}(\bar{J}')$, and therefore $$  \bar{J}= \pi(J) \subseteq \pi(J') =\bar{J}'.  $$
+Therefore $\bar{J}$ is the smallest ideal containing all $\bar{b}_{i}$ for all $i$, hence $\bar{J}=(\bar{b}_{1},\dots,\bar{b}_{n})$. Therefore every ideal of $R /I$ is finitely generated, i.e. $R /I$ is Noetherian.
+
+---
+
+### Problem 3
+
+Prove that the ideal $(2, x)$ of $\mathbb{Z}[x]$ is not principal.
+
+##### Solution
+
+Suppose for the sake of contradition that there is $p(x)\in \mathbb{Z}[x]$ such that $(2,x)=(p)$. Since $2\in(2,x)$, there is some $f(x)\in \mathbb{Z}[x]$ such that $p(x)f(x)=2$. Since $\mathbb{Z}[x]$ is an integral domain, we see that necessarily both $p$ and $f$ have to be constant polynomials, i.e. $p,f\in \mathbb{Z}$. Since $2$ is prime, it must be that $p=2$ and $f=1$ (otherwise if $p=1$ then $(2,x)=\mathbb{Z}[x]$ which is not true). But clearly $(2,x)\ne(2)=(p)$, which is a contradiction. ($\rightarrow\leftarrow$)
+
+---
+
+### Problem 4
+
+Prove that if $k$ is a field, then $k[x]$ is a PID. (Hint: Let $I\subseteq k[x]$ be any ideal. If $I=(0)$, then $I$ is principal. If $I\ne(0)$, let $f(x)$ be a monic polynomial in $I$ of minimal degree. Use division with remainder to construct a proof that $I=(f(x))$.
+
+##### Solution
+
+Doable.
+
+---
+
+### Problem 5
+
+Let $I, J$ be ideals in a ring $R$, such that $I+J=(1)$. Prove that $IJ=I\cap J.$
+
+##### Solution
+
+If $I+J=(1)$ then $1=i+j$ for some $i\in I$, $j\in J$. Then for all $r\in I\cap J$ we see that $ir=ri\in IJ$ and $rj\in IJ$, so $r=r(i+j)=ri+rj=IJ$. Therefore $I\cap J\subseteq IJ$, hence $I\cap J=IJ$.
+
+---
+
+### Problem 6
+
+Let $I, J$ be ideals in a ring $R$. Assume that $R/(IJ)$ is reduced (that is, it has no nonzero nilpotent elements). Prove that $IJ=I\cap J$.
+
+##### Solution
+
+(Contrapositive) Suppose $x\in I\cap J\setminus IJ$. Then we see that $x^{2}\in IJ$. Therefore $[x]\in R /IJ$ is a nontrivial nilpotent.
+
+---
+
+### Problem 7
+
+Let $R=k$ be a field. Prove that every nonzero (principal) ideal in $k[x]$ is generated by a unique monic polynomial.
+
+##### Solution
+
+Any ideal in $k[x]$ is [[#Problem 4|principal]]. Moreover, if $I=(p(x))$ and the leading coefficient $a_{n}$ of $p(x)$ is not $1$, then since $k$ is a field we can say that $I=(p(x))=(p(x)/a_{n})$. Now suppose we have monic $f,g\in k[x]$ such that $I=(f)=(g)$. Then $g=fp$ and $f=gq$. Therefore necessarily $p,q$ both have degree $0$, and since $f$ and $g$ are monic, they are necessarily both $1$. Hence $f=g$, and $I$ is generated by a unique monic polynomial.
+
+---
+
+### Problem 8
+
+Let $R$ be a ring and $f(x)\in R[x]$ a monic polynomial. Prove that $f(x)$ is not a (left- or right-) zero-divisor.
+
+##### Solution
+
+If $f$ is a zerodivisor, i.e. $fg=0$ or $gf=0$ for some $g\in R[x]$, let $x^{n}$ and $ax^{m}$ be the leading terms of $f$ and $g$. Then $ax^{m+n}$ is the leading term of both $fg$ and $gf$. Since one of them is zero, we see that $ax^{m+n}=0$, so $a=0$. But $ax^{m}$ is the leading term of $g$, so it cannot be zero. ($\rightarrow\leftarrow$)
+
+---
+
+### Problem 9
+
+Generalize the result of [[#Problem 8|Exercise 4.8]], as follows. Let $R$ be a ring, and let $f(x)$ be a left-zero-divisor in $R[x]$. Prove that $\exists b\in R, b\ne 0, \text{ such that } f(x)b=0.$ (Hint: Let $f(x)=a_{d}x^{d}+\cdots+a_{0}$, and let $g(x)=b_{e}x^{e}+\cdots+b_{0}$ be a nonzero polynomial of minimal degree $e$ such that $f(x)g(x)=0$. Deduce that $a_{d}g(x)=0,$ and then prove $a_{d-i}g(x)=0$ for all $i$, by induction. What does this say about $b_{e}$?)
+
+##### Solution
+
+*[Apparently](https://math.stackexchange.com/a/973687/1607483) this is false for non-commutative $R$, so my solution is only for commutative $R$.*
+
+We assume without loss of generality that the constant terms of both $f$ and $g$ are nonzero (otherwise we extract sufficiently high powers of $x$). Let $f(x)=\sum a_{k}x^{k}$ and $g(x)=\sum b_{k}x^{k}$ with $a_{0},b_{0}\ne 0$ but $a_{0}b_{0}=0$. Moreover, $a_{0}b_{1}+a_{1}b_{0}=0$, so we see that $$  a_{1}b_{0}^{2} = a_{0}b_{1}b_{0}+a_{1}b_{0}^{2} = 0,  $$
+which works since $R$ is commutative. Inductively we see that $a_{k}b_{0}^{k+1}=0$ for all $k\geq 0$, since $$  \sum_{i=0}^{k} a_{i}b_{k-i} =0\implies 0=\left( a_{k}b_{0}+\sum_{i=0}^{k-1} a_{i}b_{k-i} \right) b_{0}^{k} = a^{k}b_{0}^{k+1} + \sum_{i=0}^{k-1} (a_{i}b_{0}^{i+1}) b_{k-i}b_{0}^{k-i-1} = a_{k}b_{0}^{k+1}.  $$
+Therefore if $n=\mathop{\operatorname{deg}}(f)$ then $f(x)b_{0}^{n+1}=0$.
+
+---
+
+### Problem 10
+
+Let $d$ be an integer that is not the square of an integer, and consider the subset of $\mathbb{C}$ defined by
+$$\mathbb{Q}(\sqrt{d}):=\{a+b\sqrt{d}\mid a,b\in\mathbb{Q}\}.$$
+1. Prove that $\mathbb{Q}(\sqrt{d})$ is a subring of $\mathbb{C}$.
+2. Define a function $N:\mathbb{Q}(\sqrt{d})\rightarrow\mathbb{Z}$ by $N(a+b\sqrt{d}):=a^{2}-b^{2}d$. Prove that $N(zw)=N(z)N(w)$ and that $N(z)\ne 0$ if $z\in\mathbb{Q}(\sqrt{d}), z\ne 0.$
+3. Prove that $\mathbb{Q}(\sqrt{d})$ is a field and in fact the smallest subfield of $\mathbb{C}$ containing both $\mathbb{Q}$ and $\sqrt{d}.$
+4. Prove that $\mathbb{Q}(\sqrt{d})\cong\mathbb{Q}[t]/(t^{2}-d)$.
+
+##### Solution
+
+1. This $\mathbb{Q}(\sqrt{ d })$ is clearly a subspace of $\mathbb{C}$ as a $\mathbb{Q}$-vector space. Moreover, $1\in \mathbb{Q}(\sqrt{ d })$, and for the multiplication we see that $$  (a+b\sqrt{ d }) (p+q\sqrt{ d }) = (ap+bqd)+(aq+bp) \sqrt{ d },   $$
+   so $\mathbb{Q}(\sqrt{ d })$ is closed under multiplication, hence a subring of $\mathbb{C}$.
+2. We see that $$  \begin{align} N[(a+b\sqrt{ d }) (p+q\sqrt{ d }) ]  & = N[(ap+bqd) +(aq+bp) \sqrt{ d }] = (ap+bqd )^{2}-(aq+bp) ^{2}d \\  & = a^{2}p^{2}+b^{2}q^{2}d^{2}+\cancel{ 2abpqd } - a^{2}q^{2}d-b^{2}p^{2}d-\cancel{ 2abpqd }\\  & = a^{2}(p^{2}-q^{2}d) -b^{2}d(p^{2}-q^{2}d)   \\ & = (a^{2}-b^{2}d) (p^{2}-q^{2}d) = N(a+b\sqrt{ d }) N(p+q\sqrt{ d }) .  \end{align}    $$
+   Moreover, suppose $N(a+b\sqrt{ d })=0$, i.e. $a^{2}=b^{2}d$, but then with $b\ne 0$ we have $d=(a /b)^{2}$, which is assumed to be false, so necessarily $b=0$ and $a=0$.
+3. We see that if $p+q\sqrt{ d }\ne 0$ then $$  \frac{1}{p+q\sqrt{ d }}= \frac{ p-q\sqrt{ d } }{N(p+q\sqrt{ d }) }= \frac{p}{p^{2}-q^{2}d } - \frac{q}{p^{2}-q^{2}d}\sqrt{ d },   $$
+   where $N(p+q\sqrt{ d })\ne 0$, so indeed $\mathbb{Q}(\sqrt{ d })$ is a field. Moreover, if any field contains both $\mathbb{Q}$ and $\sqrt{ d }$ then by necessity that field is a $\mathbb{Q}$-vector space and contains the $\mathbb{Q}$-span of $1$ and $\sqrt{ d }$, i.e. it contains $\mathbb{Q}(\sqrt{ d })$. Therefore $\mathbb{Q}(\sqrt{ d })$ is the smallest field containing both $\mathbb{Q}$ and $\sqrt{ d }$.
+4. Define the map $\mathbb{Q}[t]\twoheadrightarrow\mathbb{Q}(\sqrt{ d })$ by $t\mapsto \sqrt{ d }$. We see that no linear polynomial is in the kernel of this map, while $t^{2}-d$ is in the kernel, and is monic. Therefore since $\mathbb{Q}[t]$ is a PID, the kernel is $(t^{2}-d)\subseteq \mathbb{Q}[t]$ and we conclude that $$  \mathbb{Q}(\sqrt{ d }) \cong  \mathbb{Q}[t] /(t^{2}-d) .  $$
+
+---
+
+### Problem 11
+
+Let $R$ be a commutative ring, $a\in R$ and $f_{1}(x),\dots,f_{r}(x)\in R[x].$
+1. Prove the equality of ideals $(f_{1}(x),\dots,f_{r}(x),x-a)=(f_{1}(a),\dots,f_{r}(a),x-a).$
+2. Prove the useful substitution trick
+$$ \frac{R[x]}{(f_{1}(x),\dots ,f_{r}(x),x-a)}\cong\frac{R}{(f_{1}(a),\dots ,f_{r}(a))}. $$
+
+##### Solution
+
+1. Note that for all $i\in \left\{ 1,\dots,r \right\}$, there are $q_{i}\in R[x]$ such that $$  f_{i}(x) = q_{i}(x) (x-a) +f_{i}(a) \quad \text{and}\quad f_{i}(a) = f_{i}(x) -q_{i}(x) (x-a) ,   $$
+   so we see that $f_{i}(x)\in(f_{1}(a),\dots,f_{r}(a),x-a)$ and $f_{i}(a)\in(f_{1}(x),\dots,f_{r}(x),x-a)$. Therefore the two ideals are equal.
+2. We see that $$  \begin{align} \frac{R[x] }{(f_{1}(x) ,\dots ,f_{r}(x) ,x-a ) }  & = \frac{R[x] }{(f_{1}(a) ,\dots ,f_{r}(a) ,x-a) }\\ &  = \frac{R[x]}{(f_{1}(a) ,\dots ,f_{r}(a) ) +(x-a) } \\ & \cong \frac{R[x] /(x-a) }{(f_{1}(a) ,\dots ,f_{r}(a)  ) } \\ & \cong \frac{R}{(f_{1}(a) ,\dots ,f_{r}(a) ) }. \end{align}  $$
+
+---
+
+### Problem 12
+
+Let $R$ be a commutative ring and $a_{1},\dots,a_{n}$ elements of $R$. Prove that
+$$ \frac{R[x_{1},\dots ,x_{n}]}{(x_{1}-a_{1},\dots ,x_{n}-a_{n})}\cong R. $$
+
+##### Solution
+
+We proceed inductively $$  \frac{R[x_{1},\dots ,x_{n}] }{(x_{1}-a_{1},\dots ,x_{n}-a_{n}) } \cong \frac{R[x_{1},\dots ,x_{n-1}] }{(x_{1}-a_{1},\dots ,x_{n-1}-a_{n-1}) } \cong \cdots \cong \frac{R[x_{1}]}{(x_{1}-a_{1}) }\cong R.  $$
+
+---
+
+### Problem 13
+
+Let $R$ be an integral domain. For all $k=1,\dots,n$ prove that $(x_{1},\dots,x_{k})$ is prime in $R[x_{1},\dots,x_{n}]$.
+
+##### Solution
+
+We have the quotient $$  \frac{R[x_{1},\dots ,x_{n}] }{(x_{1},\dots ,x_{k}) } \cong R[x_{k+1},\dots ,x_{n}]    $$
+is an integral domain since $R$ is an integral domain.
+
+---
+
+### Problem 14
+
+Prove 'by hand' that maximal ideals are prime, without using quotient rings.
+
+##### Solution
+
+Given a maximal ideal $\mathfrak{m}\subseteq R$, suppose $x\not\in \mathfrak{m}$. Then define the ideal $\mathfrak{a}_{x}\coloneqq\left\{ y\in R\mid xy\in \mathfrak{m} \right\}$. This is an ideal since if $xy,xy'\in \mathfrak{m}$ and $r\in R$ then $x(y+y')\in \mathfrak{m}$ and $x(ry)\in \mathfrak{m}$. Clearly, $\mathfrak{m}\subseteq \mathfrak{a}_{x}$, so since $\mathfrak{m}$ is maximal it is necesasry that $\mathfrak{a}_{x}\subseteq \mathfrak{m}$ as well. Therefore if $xy\in \mathfrak{m}$ and $x\not\in \mathfrak{m}$ then it is necessary that $y\in \mathfrak{m}$. Therefore $xy\in \mathfrak{m}$ implies $x\in \mathfrak{m}$ or $y\in \mathfrak{m}$, i.e. $\mathfrak{m}$ is prime.
+
+---
+
+### Problem 15
+
+Let $\varphi:R\rightarrow S$ be a homomorphism of commutative rings, and let $I\subseteq S$ be an ideal. Prove that if $I$ is a prime ideal in $S$, then $\varphi^{-1}(I)$ is a prime ideal in $R$. Show that $\varphi^{-1}(I)$ is not necessarily maximal if $I$ is maximal.
+
+##### Solution
+
+We know that if $I\subseteq S$ is an ideal then $\varphi ^{-1}(I)\subseteq R$ is an ideal as well. We see that $\varphi: R\to S$ induces a monomorphism $\tilde{\varphi}: R/\varphi ^{-1}(I)\hookrightarrow S /I$. Since $I$ is prime, we see that $R /\varphi ^{-1}(I)$ is isomoprhic to a subring of an integral domain $S /I$, hence it is an integral domain as well, i.e. $\varphi ^{-1}(I)$ is a prime ideal.
+
+Although if $I$ is maximal, it is not necessary that $R /\varphi ^{-1}(I)$ (as a subring of the field $S /I$) is a field (since $\mathbb{Z}\subseteq \mathbb{Q}$). However, if $\varphi$ is surjective, then $\tilde{\varphi}$ is an isomorphism. In that case $R /\varphi ^{-1}(I)$ is a field too and $\varphi ^{-1}(I)$ is a maximal ideal.
+
+---
+
+### Problem 16
+
+Let $R$ be a commutative ring, and let $P$ be a prime ideal of $R$. Suppose 0 is the only zero-divisor of $R$ contained in $P$. Prove that $R$ is an integral domain.
+
+##### Solution
+
+If we have $x,y\in R\setminus \left\{ 0 \right\}$ such that $xy=0$, then $x\in P$ or $y\in P$ since $P$ is prime. So $P$ contains one of the zerodivisors, which has to be $0$ by the given condition. So if $xy=0$ then $x=0$ or $y=0$, i.e. $R$ is an integral domain.
+
+---
+
+### Problem 17
+
+(If you know a little topology...) Let $K$ be a compact topological space, and let $R$ be the ring of continuous real-valued functions on $K$, with addition and multiplication defined pointwise.
+1. For $p\in K$ let $M_{p}=\{f\in R\mid f(p)=0\}$. Prove that $M_{p}$ is a maximal ideal in $R$.
+2. Prove that if $f_{1},\dots,f_{r}\in R$ have no common zeros, then $(f_{1},\dots,f_{r})=(1).$
+3. Prove that every maximal ideal $M$ in $R$ is of the form $M_{p}$ for some $p\in K$.
+
+Conclude that $p\mapsto M_{p}$ defines a bijection from $K$ to the set of maximal ideals of $R$.
+
+##### Solution
+
+1. For each $p\in K$ define the evaluation $\mathrm{ev}_{p}:R\to \mathbb{R}$, and notice that $\mathrm{ev}_{p}$ is surjective (since constant maps are continuous) and $M_{p}=\mathrm{ker}(\mathrm{ev}_{p})$. Therefore the quotient $R /M_{p}\cong\mathbb{R}$ is a field, so $M_{p}\subseteq R$ is maximal.
+2. First we notice that if $f\in R$ is non-vanishing then $\frac{1}{f}\in R$ is well defined and continuous, so $f\in R^\times$. If a finite collection $\left\{ f_{1},\dots,f_{r} \right\}$ has no common zero in $K$, then $f_{1}^{2}+\dots+f_{r}^{2}$ is non-vanishing hence invertible, so $$\sum f_{i}^{2}\in(f_{1},\dots,f_{r})\implies(f_{1},\dots,f_{r})=(1).$$
+3. Let $M\subseteq R$ be maximal. We want to show that there is $p\in K$ such that $f(p)=0$ for all $f\in M$. Suppose for the sake of contradiction that this is false, i.e. for every point $p\in K$ there is $f\in M$ such that $f(p)\ne 0$, i.e. $p\in K\setminus f^{-1}\left\{ 0 \right\}$. Since every set of the form $f^{-1}\left\{ 0 \right\}^\mathrm{c}$ is open in $K$, we have an open cover $$  \left\{ f^{-1}\left\{ 0 \right\}^\mathrm{c}\mid f\in M \right\}  $$
+   of $K$. By the compactness of $K$ there is a finite subcover, i.e. there is a finite family $\left\{ f_{1},\dots,f_{r} \right\}\subseteq M$ such that $\left\{ f_{i}^{-1}\left\{ 0 \right\}^\mathrm{c}\mid 1\leq i\leq r \right\}$ is an open cover of $K$, i.e. the $f_{i}$ have no common root. Therefore $$  (1) = (f_{1},\dots ,f_{r}) \subseteq M,  $$
+   which is not possible since $M$ is a proper ideal. ($\rightarrow\leftarrow$)
+   Therefore there is $p\in P$ such that $M_{p}\subseteq M$. But $M_{p}$ is maximal, so necessarily $M=M_{p}$.
+
+We therefore evidently have a bijection $K\to \mathrm{MaxSpec}\,\mathcal{C}(K)$ given by $p\mapsto \mathfrak{m}_{p}$ if $K$ is compact. This is in fact a homeomorphism with the Zariski topology on the spectrum.
+
+---
+
+### Problem 18
+
+Let $R$ be a commutative ring, and let $N$ be its nilradical ([[Al;Al-Ch-0 III.3.#Problem 12|Exercise 3.12]]). Prove that $N$ is contained in every prime ideal of $R$.
+
+##### Solution
+
+If $x\in R$ is nilpotent and $\mathfrak{p}\subseteq R$ is prime then there is $k\in \mathbb{N}$ such that $x^{k}=0\in \mathfrak{p}$ and therefore it must be the case that $x\in \mathfrak{p}$. So we see that $\mathfrak{N}\subseteq \mathfrak{p}$ for all prime ideals $\mathfrak{p}$.
+
+---
+
+### Problem 19
+
+Let $R$ be a commutative ring, let $P$ be a prime ideal in $R$, and let $I_{j}$ be ideals of $R$.
+1. Assume that $I_{1}\cdots I_{r}\subseteq P$; prove that $I_{j}\subseteq P$ for some $j$.
+2. By (1), if $P\supseteq\bigcap_{j=1}^{r}I_{j}$, then $P$ contains one of the ideals $I_{j}$. Prove or disprove: if $P\supseteq\bigcap_{j=1}^{\infty}I_{j}$, then $P$ contains one of the ideals $I_{j}$.
+
+##### Solution
+
+1. (Contrapositive) If $i_{k}\in I_{k}\setminus P$ for all $k\in \left\{ 1,\dots,r \right\}$, then we see that $i_{1}\cdots i_{r}\in I_{1}\cdots I_{r}\setminus P$, since $P$ is a prime ideal.
+2. In $\mathbb{Z}$, $\left\{ 0 \right\}$ is both a prime ideal and is the intersection of all nonzero ideals.
+
+---
+
+### Problem 20
+
+Let $M$ be a two-sided ideal in a (not necessarily commutative) ring $R$. Prove that $M$ is maximal if and only if $R/M$ is a simple ring.
+
+##### Solution
+
+A ring is *simple* if it has no nontrivial proper ideals. 
+
+(Contrapositive) If $R /M$ has a nontrivial proper ideal $\bar{I}$ then its preimage $I$ under the projection is a proper ideal of $R$ that properly contains $M$, so $M$ is not a maximal ideal.
+
+---
+
+### Problem 21
+
+Let $k$ be an algebraically closed field, and let $I\subseteq k[x]$ be an ideal. Prove that $I$ is maximal if and only if $I=(x-c)$ for some $c\in k.$
+
+##### Solution
+
+Since $k[x]$ is a PID, there is $f\in k[x]$ such that $\mathfrak{m}=(f)$. If $\alpha\in k$ is a root of $f$ then $$  \mathfrak{m}= (f) \subseteq (x-\alpha) ,  $$
+with equality if and only if $x-a$ is a multiple of $f(x)$. But then $\mathfrak{m}=(x-\alpha)$.
+
+---
+
+### Problem 22
+
+Prove that $(x^{2}+1)$ is maximal in $\mathbb{R}[x]$.
+
+##### Solution
+
+Let $(x^{2}+1)\subseteq I$ for some proper ideal $I\subset \mathbb{R}[x]$. Since $\mathbb{R}[x]$ is a PID, there is $f\in R[x]$ such that $I=(f)$, so there is $g\in \mathbb{R}[x]$ such that $x^{2}+1=f(x)g(x)$. Clearly, it is not possible for $f$ and $g$ to be linear, so $g$ is constant (as $f$ cannot be constant). Therefore $f(x)\in(x^{2}+1)$ and we have $I\subseteq(x^{2}+1)$. Therefore $(x^{2}+1)\subseteq \mathbb{R}[x]$ is maximal.
+
+Alternatively, the map $\mathbb{R}[x]\twoheadrightarrow \mathbb{C}$ given by $x\mapsto i$ is surjective with kernel $(x^{2}+1)$. Though admittedly this proof is at the risk of being circular.
+
+---
+
+### Problem 23
+
+A ring $R$ has Krull dimension 0 if every prime ideal in $R$ is maximal. Prove that fields and Boolean rings ([[Al;Al-Ch-0 III.3.#Problem 15|Exercise 3.15]]) have Krull dimension 0.
+
+##### Solution
+
+In a field, the only proper ideal is $\left\{ 0 \right\}$ which is both prime and maximal.
+
+A quotient of a Boolean ring is a Boolean ring as well, so if such a quotient is an integral domain then it is necessarily a field, i.e. any prime ideal of a Boolean ring is maximal.
+
+---
+
+### Problem 24
+
+Prove that the ring $\mathbb{Z}[x]$ has Krull dimension $\ge 2$.
+
+##### Solution
+
+In $\mathbb{Z}[x]$ we know that $\left\{ 0 \right\}$, $(x)$, and $(2,x)=(2)+(x)$ are all distinct and $$  \left\{ 0 \right\} \subseteq (x) \subseteq (2,x) ,  $$
+which is a chain of length $2$, hence the Krull dimension of $\mathbb{Z}[x]$ is at least $2$.
+
+---

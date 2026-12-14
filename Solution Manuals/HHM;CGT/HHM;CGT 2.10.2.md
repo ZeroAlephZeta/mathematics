@@ -1,0 +1,4 @@
+---
+aliases:
+  - Convex Polygons
+---
