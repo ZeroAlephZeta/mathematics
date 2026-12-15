@@ -35,7 +35,19 @@ Generalize the results of [[#Problem 2|Exercise 2]] to a polynomial ring $A[x_1,
 
 ##### Solution
 
+We consider the following generalisations:
+1. A polynomial $f\in A[x_{1},\dots,x_{r}]$ is a unit if and only if the constant coefficient is a unit and all other coefficients are nilpotent.
+2. A polynomial $f\in A[x_{1},\dots,x_{r}]$ is nilpotent if and only if all coefficients of $f$ are nilpotent.
+3. A polynomial $f\in A[x_{1},\dots,x_{r}]$ is a zerodivisor if and only if there is $a\in A$ such that $af=0$.
+4. We say $f\in A[x_{1},\dots,x_{r}]$ is primitive if and only if $A$ is the smallest ideal containing all coefficients of $f$. Under this definition, $fg$ is primitive if and only if $f$ and $g$ are both primitive.
 
+*Proofs.* We proceed by induction on $r$. The common base case is [[#Problem 2|exercise 2]].
+1. ($\quad\Longrightarrow\quad$) Suppose $f=\sum p_{k}x_{r}^{k}\in A[x_{1},\dots,x_{r}]=A[x_{1},\dots,x_{r-1}][x_{r}]$ is a unit, where $p_{k}\in A[x_{1},\dots,x_{r-1}]$. Then we know that $p_{k}$ is nilpotent for all $k>0$ and $p_{0}$ is a unit. By induction hypothesis, Only the constant coefficient of $p_{0}$ is a unit (which is the constant coefficient of $f$) and all other coeffiicients of all $p_{k}$ are nilpotent.
+   ($\quad\Longleftarrow\quad$) Suppose the constant coefficient of $f$ is a unit and rest are nilpotent. Then if we write $f=\sum p_{k}x_{r}^{k}$ where $p_{k}\in A[x_{1},\dots,x_{r-1}]$, then $p_{0}$ is a unit and $p_{k}$ is nilpotent for all $k>0$.
+2. ($\quad\Longrightarrow\quad$) Suppose $f=\sum p_{k}x_{r}^{k}$ is nilpotent. Then every $p_{k}$ is nilpotent. By the induction hypothesis, all coefficients of $f$ are nilpotent.
+   ($\quad\Longleftarrow\quad$) Suppose all coefficients of $f$ are nilpotent. If we write $f=\sum p_{k}x^{k}_{r}$ where $p_{k}\in A[x_{1},\dots,x_{r-1}]$, then we see that all coefficients of all $p_{k}$ are nilpotent, hence all $p_{k}$ are nilpotent by induction hypothesis, so $f$ is nilpotent.
+3. A polynomial $f=\sum p_{k}x_{r}^{k}$ is a zerodivisor if and only if $p_{k}$ are zerodivisors for every $k$, hence all coefficients of $f$ are zerodivisors by induction hypothesis, and taking their product, we find $a\in A$ such that $af=0$.
+4. A polynomial is primitive if and only if $\pi_{\mathfrak{m}}(f)$ is nonzero for $\pi_{\mathfrak{m}}: A[x_{1},\dots,x_{r}]\twoheadrightarrow(A /\mathfrak{m})[x_{1},\dots,x_{r}]$ for all $\mathfrak{m}\subseteq A$ maximal. And $\pi_{\mathfrak{m}}(fg)=\pi_{\mathfrak{m}}(f)\pi_{\mathfrak{m}}(g)$.
 
 ---
 
@@ -60,8 +72,11 @@ Let $A$ be a ring and let $A[[x]]$ be the ring of formal power series $\displays
 
 ##### Solution
 
-1. Inductionslop.
-2. 
+1. If $fg=1$, with $f=\sum a_{k}x^{k}$ and $g=\sum b_{k}x^{k}$, then $a_{0}b_{0}=1$. If $a_{0}b_{0}=1$, then we proceed by induction. Having defined $b_{k}$ for $k\geq 0$, we define $$  b_{k+1}\coloneqq -b_{0} \sum_{i=0}^{k} a_{k-i+1} b_{i}.  $$
+   Then defining $g(x)\coloneqq\sum b_{k}x^{k}$, we see that $fg=1$.
+2. If some $a_{k}$ is not nilpotent then there is prime $\mathfrak{p}\subseteq A$ such that $a_{k}\not\in \mathfrak{p}$, so $\pi(a_{k})\ne 0$ under $\pi: A\twoheadrightarrow A /\mathfrak{p}$, so we see that $\tilde{\pi}(f)\ne 0$ with $\tilde{\pi}: A[[x]]\twoheadrightarrow(A /\mathfrak{p})[[x]]$, which means $f$ is not nilpotent in $A[[x]]$. #d 
+3. If $f\in \mathfrak{R}_{A[[x]]}$, then $1+af$ is a unit for all $a\in A$, hence $1+aa_{0}$ is a unit for all $a\in A$, hence $a_{0}\in \mathfrak{R}_{A}$. If $a_{0}\in \mathfrak{R}_{A}$ then consider $1+(b_{0}+xg)f$ with $g\in A[[x]]$. The constant term is $1+b_{0}a_{0}$ which is a unit, hence $1+(b_{0}+xg)f$ is a unit, and every element of $A[[x]]$ is of the form $b_{0}+xg$ with $g\in A[[x]]$.
+4. 
 
 ---
 

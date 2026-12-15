@@ -172,6 +172,8 @@ Follows from [[#Exercise 2.2.H *Pushforward Sheaf*|this solution]].
 Suppose $\mathscr{F}$ and $\mathscr{G}$ are two sheaves of sets on $X$. (In fact, it will suffice that $\mathscr{F}$ is a presheaf.) Let $\mathcal{Hom}(\mathscr{F},\mathscr{G})$ be the collection of data $$  \mathcal{Hom}(\mathscr{F},\mathscr{G}) (U) \coloneqq \mathrm{Hom}_{\mathrm{Sh}(U) }(\mathscr{F}|_{U}, \mathscr{G}|_{U}) .  $$
 Show that this is a sheaf of sets on $X$. This sheaf is called "sheaf $\mathcal{Hom}$". It will be clear from your construction that, like $\mathrm{Hom}$, $\mathcal{Hom}$ is a contravariant functor in its first argument and a covariant functor in its second argument.
 
+$$  -\otimes \mathscr{F} \dashv \mathcal{Hom}(\mathscr{F},-)   $$
+
 ##### Solution
 
 Note that for $W\subseteq U$ and $\mathscr{F}$ on $X$, we have $\mathscr{F}|_{U}(W)=\mathscr{F}(W)$. For $V\subseteq U$, define the restriction $\mathrm{Hom}(\mathscr{F}|_{U}, \mathscr{G}|_{U})\to\mathrm{Hom}(\mathscr{F}|_{V}, \mathscr{G}|_{V})$ by $$  \phi \mapsto \phi^{V}\coloneqq \left\{ \phi_{W} \mid W\subseteq V \right\}.  $$
