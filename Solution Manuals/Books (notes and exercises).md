@@ -20,6 +20,10 @@
 ### General Topology
 [[James R. Munkres - Topology]] alias [[James R. Munkres - Topology|Mu;Topo]]
 
+### Algebraic Geometry
+[[Ravi Vakil - Foundations of Algebraic Geometry]] alias [[Ravi Vakil - Foundations of Algebraic Geometry|Va;FoAG]] alias [[Ravi Vakil - Foundations of Algebraic Geometry|Va;RS]]
+
+
 ## Foundations
 ### Category theory
 [[Tom Leinster - Basic Category Theory]] alias [[Tom Leinster - Basic Category Theory|Ln;Cat]]
