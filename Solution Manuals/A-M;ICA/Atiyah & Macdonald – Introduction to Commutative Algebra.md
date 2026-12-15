@@ -2,5 +2,5 @@
 aliases:
   - A-M;ICA
 ---
-### [[Atiyah & Macdonald – Introduction to Commutative Algebra|Chapter 1]] Rings and Ideals
+### [[A-M;ICA 1|Chapter 1]] Rings and Ideals
 
