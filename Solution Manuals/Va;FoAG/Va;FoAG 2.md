@@ -150,7 +150,7 @@ If $\psi: \mathscr{F}\to \mathscr{G}$ is a morphism of presheaves on $X$, and $p
 
 ##### Solution
 
-Let $\mathcal{T}$ be the topology on $X$ and let $P\coloneqq{\left\{ p \right\}}^{\downarrow}$ be the open sets containing $p$. For this inclusion functor ${\left\{ p \right\}}^{\downarrow}\hookrightarrow\mathcal{T}$ there is a corresponding restriction functor $$\mathrm{Psh}(X)\twoheadrightarrow\mathrm{Psh}_{p}(X)\quad \text{and}\quad \mathrm{Sh}(X) \twoheadrightarrow \mathrm{Sh}_{p}(X) .$$
+Let $\mathcal{T}$ be the topology on $X$ and let $P\coloneqq{\left\{ p \right\}}^{\uparrow}$ be the open sets containing $p$. For this inclusion functor ${\left\{ p \right\}}^{\uparrow}=P\hookrightarrow\mathcal{T}$ there is a corresponding restriction functor $$\mathrm{Psh}(X)\twoheadrightarrow\mathrm{Psh}_{p}(X)\quad \text{and}\quad \mathrm{Sh}(X) \twoheadrightarrow \mathrm{Sh}_{p}(X) .$$
 Note that $\mathrm{Psh}(X)$ could be $[\mathcal{T}^{\mathrm{op}},\mathcal{C}]$ for any appropriate category $\mathcal{C}$, and similarly, $\mathrm{Sh}(X)$ is just a full subcategory of $\mathrm{Psh}(X)$. Moreover, $\mathrm{Psh}_{p}(X)$ is just $[P^{\mathrm{op}},\mathcal{C}]$. The image of $\mathrm{Sh}(X)$ under the restriction functor is precisely $\mathrm{Sh}_{p}(X)$. Therefore the colimit functor $\mathrm{colim}_{P}: \mathrm{Psh}_{p}(X)\to \mathcal{C}$ also restricts to $\mathrm{colim}_{P}:\mathrm{Sh}_{p}(X)\to \mathcal{C}$.
 
 If $\mathscr{F},\mathscr{G}\in \mathrm{Psh}(X)$, then $\mathscr{F}_{p}=\varinjlim \mathscr{F}|_{P}$ and $\mathscr{G}_{p}=\varinjlim\mathscr{G}|_{P}$. Any morphism $\phi: \mathscr{F}\to \mathscr{G}$ therefore gives a map $\phi_{p}: \mathscr{F}_{p}\to \mathscr{G}_{p}$. $$  [\mathcal{T}^{\mathrm{op}},\mathcal{C}] \stackrel{\mathrm{res}}{\longrightarrow} \mathrm{Psh}_{p}(X) \stackrel{\varinjlim }{\longrightarrow} \mathcal{C}.  $$
@@ -171,8 +171,6 @@ Follows from [[#Exercise 2.2.H *Pushforward Sheaf*|this solution]].
 
 Suppose $\mathscr{F}$ and $\mathscr{G}$ are two sheaves of sets on $X$. (In fact, it will suffice that $\mathscr{F}$ is a presheaf.) Let $\mathcal{Hom}(\mathscr{F},\mathscr{G})$ be the collection of data $$  \mathcal{Hom}(\mathscr{F},\mathscr{G}) (U) \coloneqq \mathrm{Hom}_{\mathrm{Sh}(U) }(\mathscr{F}|_{U}, \mathscr{G}|_{U}) .  $$
 Show that this is a sheaf of sets on $X$. This sheaf is called "sheaf $\mathcal{Hom}$". It will be clear from your construction that, like $\mathrm{Hom}$, $\mathcal{Hom}$ is a contravariant functor in its first argument and a covariant functor in its second argument.
-
-$$  -\otimes \mathscr{F} \dashv \mathcal{Hom}(\mathscr{F},-)   $$
 
 ##### Solution
 
