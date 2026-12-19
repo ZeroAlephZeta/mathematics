@@ -76,7 +76,8 @@ Let $A$ be a ring and let $A[[x]]$ be the ring of formal power series $\displays
    Then defining $g(x)\coloneqq\sum b_{k}x^{k}$, we see that $fg=1$.
 2. If some $a_{k}$ is not nilpotent then there is prime $\mathfrak{p}\subseteq A$ such that $a_{k}\not\in \mathfrak{p}$, so $\pi(a_{k})\ne 0$ under $\pi: A\twoheadrightarrow A /\mathfrak{p}$, so we see that $\tilde{\pi}(f)\ne 0$ with $\tilde{\pi}: A[[x]]\twoheadrightarrow(A /\mathfrak{p})[[x]]$, which means $f$ is not nilpotent in $A[[x]]$. #d 
 3. If $f\in \mathfrak{R}_{A[[x]]}$, then $1+af$ is a unit for all $a\in A$, hence $1+aa_{0}$ is a unit for all $a\in A$, hence $a_{0}\in \mathfrak{R}_{A}$. If $a_{0}\in \mathfrak{R}_{A}$ then consider $1+(b_{0}+xg)f$ with $g\in A[[x]]$. The constant term is $1+b_{0}a_{0}$ which is a unit, hence $1+(b_{0}+xg)f$ is a unit, and every element of $A[[x]]$ is of the form $b_{0}+xg$ with $g\in A[[x]]$.
-4. 
+4. If $\mathfrak{p}\subseteq A$ is prime then $\mathfrak{p}A[[x]]+(x)$ is also prime in $A[[x]]$, since $$  \frac{A[[x] ]}{\mathfrak{p}A[[x] ]+(x)  } \cong \frac{A}{\mathfrak{p}}   $$
+   is an integral domain. And the contraction of $\mathfrak{p}A[[x]]+(x)$ to $A$ is $\mathfrak{p}$.
 
 ---
 
@@ -86,6 +87,9 @@ A ring $A$ is such that every ideal not contained in the nilradical contains a n
 
 ##### Solution
 
+Suppose for the sake of contradiction that there is $x\in A$ such that $x$ is not nilpotent but $1-xy\in A^{\times}$ for all $y\in A$. Then $(x)\not\subseteq \mathfrak{N}_{A}$, so there is $z\in A$ such that $(xz)^{2}=xz$, so $$  1-xz=1-(xz) ^{2}=(1-xz) (1+xz) \implies xz=-1\ne 1=(xz) ^{2},   $$
+which is impossible. ($\rightarrow\leftarrow$)
+
 ---
 
 ### Problem 7
@@ -93,6 +97,8 @@ A ring $A$ is such that every ideal not contained in the nilradical contains a n
 Let $A$ be a ring in which every element $x$ satisfies $x^n = x$ for some $n > 1$ (depending on $x$). Show that every prime ideal in $A$ is maximal.
 
 ##### Solution
+
+Suppose $\mathfrak{p}\subseteq A$ is prime. Then for all $x\in A /\mathfrak{p}$ there is $n\in \mathbb{N}$ such that $x^{n}=x$, i.e. $x(x^{n-1}-1)=0$. Since $A/\mathfrak{p}$ is integral, either $x=0$ or $x^{n-1}=1$, i.e. $x$ is a unit. Therefore every nonzero element of $A /\mathfrak{p}$ is a unit, making it a field. Therefore $\mathfrak{p}$ is maximal.
 
 ---
 
@@ -102,6 +108,8 @@ Let $A$ be a ring $\neq 0$. Show that the set of prime ideals of $A$ has minimal
 
 ##### Solution
 
+Take any chain $P\subseteq \operatorname{Spec}A$. We claim that $xy\in \bigcap P$, then for every $\mathfrak{p}\in P$, either $x\in \mathfrak{p}$ or $y\in \mathfrak{p}$. Suppose for the sake of contradiction that $x,y\not\in \bigcap P$. Then there are $\mathfrak{p},\mathfrak{q}\in P$ such that $x\not\in \mathfrak{p}$ and $y\not\in \mathfrak{q}$. If $\mathfrak{p}\subseteq \mathfrak{q}$ then $x,y\not\in \mathfrak{p}$ and if $\mathfrak{q}\subseteq \mathfrak{p}$ then $x,y\not\in \mathfrak{q}$. ($\rightarrow\leftarrow$)
+
 ---
 
 ### Problem 9
@@ -110,33 +118,40 @@ Let $\mathfrak{a}$ be an ideal $\neq (1)$ in a ring $A$. Show that $\mathfrak{a}
 
 ##### Solution
 
+Suppose $\mathfrak{a}=\sqrt{ a }$. Let $\pi: A\twoheadrightarrow A/\mathfrak{a}$ be the projection. Then we see that $$  \mathfrak{a} = \sqrt{ a } = \pi ^{-1}\mathfrak{N}_{A /\mathfrak{a}} = \pi ^{-1}\bigcap \operatorname{Spec} A /\mathfrak{a} = \bigcap _{\mathfrak{p}\in \operatorname{Spec} A /\mathfrak{a} } \pi ^{-1}(\mathfrak{p}) ,   $$
+where every $\pi ^{-1}\mathfrak{p}$ is prime in $A$.
+
 ---
 
 ### Problem 10
 
 Let $A$ be a ring, $\mathfrak{N}$ its nilradical. Show that the following are equivalent:
-
-i) $A$ has exactly one prime ideal;
-
-ii) every element of $A$ is either a unit or nilpotent;
-
-iii) $A/\mathfrak{N}$ is a field.
+1. $A$ has exactly one prime ideal;
+2. every element of $A$ is either a unit or nilpotent;
+3. $A/\mathfrak{N}$ is a field.
 
 ##### Solution
+
+Let $\pi: A\twoheadrightarrow A /\mathfrak{N}$ be the projection.
+
+($1\Rightarrow 3$) If $A$ has only one prime ideal then that is the only maximal ideal. Also, since $\mathfrak{N}$ is the intersection of all primes, we see that $\mathfrak{N}$ is that unique prime, hence $A /\mathfrak{N}$ is a field.
+($3\Rightarrow 2$) If $A /\mathfrak{N}$ is a field, then $\pi(x)$ is a unit for any $x\not\in \mathfrak{N}$, i.e. there is $y\in A$ such that $\pi(xy)=1$, i.e. $1-xy\in \mathfrak{N}$. Therefore $xy=1-(1-xy)$ is a unit, hence $x$ is a unit. Therefore $A=\mathfrak{N}\sqcup A^{\times}$.
+($2\Rightarrow 1$) We see that $A\setminus A^{\times}=\mathfrak{N}$ is an ideal. Therefore $\mathfrak{N}$ is maximal, hence it is necessarily the unique prime.
 
 ---
 
 ### Problem 11
 
 A ring $A$ is Boolean if $x^2 = x$ for all $x \in A$. In a Boolean ring $A$, show that
-
-i) $2x = 0$ for all $x \in A$;
-
-ii) every prime ideal $\mathfrak{p}$ is maximal, and $A/\mathfrak{p}$ is a field with two elements;
-
-iii) every finitely generated ideal in $A$ is principal.
+1. $2x = 0$ for all $x \in A$;
+2. every prime ideal $\mathfrak{p}$ is maximal, and $A/\mathfrak{p}$ is a field with two elements;
+3. every finitely generated ideal in $A$ is principal.
 
 ##### Solution
+
+1. We see that $$ 2x= x+x = x^{2}+x=(-x) ^{2}-(-x) = 0 . $$
+2. Suppose $\mathfrak{p}\subseteq A$ is prime. Then $A /\mathfrak{p}$ is integral and Boolean. Therefore $x\in A /\mathfrak{p}$ implies $x(x-1)=0$ so $x=0$ or $x=1$. Therefore $A /\mathfrak{p}=\mathbb{F}_{2}$. Therefore $\mathfrak{p}$ is maximal.
+3. #d
 
 ---
 
@@ -145,6 +160,8 @@ iii) every finitely generated ideal in $A$ is principal.
 A local ring contains no idempotent $\neq 0, 1$.
 
 ##### Solution
+
+Let $A$ be local with $\mathfrak{m}\subseteq A$ maximal. Then $A^{\times}=\mathfrak{m}^\mathrm{c}$. If $x\ne 1$ is idempotent, then $x\not\in A^{\times}$, so $x\in \mathfrak{m}$. Then we see that $1-x\not\in \mathfrak{m}$ (as $\mathfrak{m}\ne A$) so $1-x$ is a unit and idempotent, so $1-x=1$, i.e. $x=0$.
 
 ---
 
@@ -156,6 +173,8 @@ Let $\mathfrak{m}$ be a maximal ideal of $A$ containing $\mathfrak{a}$, and let 
 
 ##### Solution
 
+#d
+
 ---
 
 ### Problem 14
@@ -164,33 +183,39 @@ In a ring $A$, let $\Sigma$ be the set of all ideals in which every element is a
 
 ##### Solution
 
+Let $Z\subseteq A$ be the set of zero-divisors of $A$. The complement $Z^\mathrm{c}$ is a multiplicative subset of $A$, since $1$ is not a zerodivisor, and if $xy\in Z$ then there is some $z\in A$ such that $xyz=0$. So either $x(yz)=0$ where $yz\ne 0$ or $yz=0$, so $x\in Z$ or $y\in Z$.
+
+[[SL;Alg 2#Problem 1|Therefore]] the maximal ideal contained in $Z$ is prime. Let $x\in Z$. Then $(x)\subseteq Z$ and is contained in some maximal element in $\Sigma$. So there is some prime $\mathfrak{p}\subseteq Z$ such that $x\in \mathfrak{p}$. Therefore $Z=\bigcup P$ such that $P\subseteq \operatorname{Spec} A$.
+
 ---
 
 ### Problem 15
 
 Let $A$ be a ring and let $X$ be the set of all prime ideals of $A$. For each subset $E$ of $A$, let $V(E)$ denote the set of all prime ideals of $A$ which contain $E$. Prove that
-
-i) if $\mathfrak{a}$ is the ideal generated by $E$, then $V(E) = V(\mathfrak{a}) = V(r(\mathfrak{a}))$.
-
-ii) $V(0) = X$, $V(1) = \emptyset$.
-
-iii) if $(E_i)_{i \in I}$ is any family of subsets of $A$, then
-
-$$V\left(\bigcup_{i \in I} E_i\right) = \bigcap_{i \in I} V(E_i).$$
-
-iv) $V(\mathfrak{a} \cap \mathfrak{b}) = V(\mathfrak{a}\mathfrak{b}) = V(\mathfrak{a}) \cup V(\mathfrak{b})$ for any ideals $\mathfrak{a}, \mathfrak{b}$ of $A$.
+1. If $\mathfrak{a}$ is the ideal generated by $E$, then $V(E) = V(\mathfrak{a}) = V(r(\mathfrak{a}))$.
+2. $V(0) = X$, $V(1) = \emptyset$.
+3. If $(E_i)_{i \in I}$ is any family of subsets of $A$, then $$V\left(\bigcup_{i \in I} E_i\right) = \bigcap_{i \in I} V(E_i).$$
+4. $V(\mathfrak{a} \cap \mathfrak{b}) = V(\mathfrak{a}\mathfrak{b}) = V(\mathfrak{a}) \cup V(\mathfrak{b})$ for any ideals $\mathfrak{a}, \mathfrak{b}$ of $A$.
 
 These results show that the sets $V(E)$ satisfy the axioms for closed sets in a topological space. The resulting topology is called the Zariski topology. The topological space $X$ is called the prime spectrum of $A$, and is written $\operatorname{Spec}(A)$.
 
 ##### Solution
 
+1. If a prime $\mathfrak{p}\subseteq A$ contains $E$ then (being an ideal) $\mathfrak{p}$ contains $\mathfrak{a}\coloneqq(E)$. Also, since $\mathfrak{p}$ is prime, we see that $\mathfrak{p}$ also contains $\sqrt{ \mathfrak{a} }$. If a prime $\mathfrak{p}$ contains $\sqrt{ \mathfrak{a} }$ then $E\subseteq \mathfrak{p}$ as well. Therefore $$  V(E) =V(\mathfrak{a}) =V(\sqrt{ a }) .    $$
+2. Every prime ideal contains $0$, so $V(0)=X\coloneqq\operatorname{Spec}(A)$. Prime ideals are necessarily proper, hence do not contain $1$, so $V(1)=\emptyset$.
+3. Suppose $\mathfrak{p}\in V\left( \bigcup E_{i} \right)$. Then $E_{i}\subseteq \mathfrak{p}$ i.e. $\mathfrak{p}\in V(E_{i})$ for all $i\in I$. So $V\left( \bigcup E_{i} \right)\subseteq \bigcap V(E_{i})$. If $\mathfrak{p}\in \bigcap V(E_{i})$ then $E_{i}\subseteq \mathfrak{p}$ for all $i\in I$, so $\bigcup E_{i}\subseteq \mathfrak{p}$, hence $\mathfrak{p}\in V\left( \bigcup E_{i} \right)$.
+4. We know that $$  V(\mathfrak{a}\cap \mathfrak{b}) = V(\sqrt{ \mathfrak{a}\cap \mathfrak{b} }) =V(\sqrt{ \mathfrak{a}\mathfrak{b} })  = V(\mathfrak{a}\mathfrak{b}) .  $$
+   Suppose $\mathfrak{p}\in V(\mathfrak{a}\cap \mathfrak{b})$. Then $\mathfrak{a}\cap \mathfrak{b}\subseteq \mathfrak{p}$, so either $\mathfrak{a}\subseteq \mathfrak{p}$ or $\mathfrak{b}\subseteq \mathfrak{p}$, so $\mathfrak{p}\in V(\mathfrak{a})\cup V(\mathfrak{b})$.
+
 ---
 
 ### Problem 16
 
-Draw pictures of $\operatorname{Spec}(\mathbf{Z})$, $\operatorname{Spec}(\mathbf{R})$, $\operatorname{Spec}(\mathbf{C}[x])$, $\operatorname{Spec}(\mathbf{R}[x])$, $\operatorname{Spec}(\mathbf{Z}[x])$
+Draw pictures of $\operatorname{Spec}\mathbb{Z}$, $\operatorname{Spec}\mathbb{R}$, $\operatorname{Spec}\mathbb{C}[x]$, $\operatorname{Spec}\mathbb{R}[x]$, $\operatorname{Spec}\mathbb{Z}[x]$.
 
 ##### Solution
+
+
 
 ---
 
@@ -198,29 +223,22 @@ Draw pictures of $\operatorname{Spec}(\mathbf{Z})$, $\operatorname{Spec}(\mathbf
 
 For each $f \in A$, let $X_f$ denote the complement of $V(f)$ in $X = \operatorname{Spec}(A)$. The sets $X_f$ are open. Show that they form a basis of open sets for the Zariski topology, and that
 
-i) $X_f \cap X_g = X_{fg}$;
-
-ii) $X_f = \emptyset \iff f$ is nilpotent;
-
-iii) $X_f = X \iff f$ is a unit;
-
-iv) $X_f = X_g \iff r((f)) = r((g))$;
-
-v) $X$ is quasi-compact (that is, every open covering of $X$ has a finite subcovering).
-
-vi) More generally, each $X_f$ is quasi-compact.
-
-vii) An open subset of $X$ is quasi-compact if and only if it is a finite union of sets $X_f$.
+1. $X_f \cap X_g = X_{fg}$;
+2. $X_f = \emptyset \iff f$ is nilpotent;
+3. $X_f = X \iff f$ is a unit;
+4. $X_f = X_g \iff r((f)) = r((g))$;
+5. $X$ is quasi-compact (that is, every open covering of $X$ has a finite subcovering).
+6. More generally, each $X_f$ is quasi-compact.
+7. An open subset of $X$ is quasi-compact if and only if it is a finite union of sets $X_f$.
 
 The sets $X_f$ are called basic open sets of $X = \operatorname{Spec}(A)$.
 
-[To prove (v), remark that it is enough to consider a covering of $X$ by basic open sets $X_{f_i}$ ($i \in I$). Show that the $f_i$ generate the unit ideal and hence that there is an equation of the form
-
-$$1 = \sum_{i \in J} g_i f_i \qquad (g_i \in A)$$
-
-where $J$ is some finite subset of $I$. Then the $X_{f_i}$ ($i \in J$) cover $X$.]
+\[To prove (v), remark that it is enough to consider a covering of $X$ by basic open sets $X_{f_i}$ ($i \in I$). Show that the $f_i$ generate the unit ideal and hence that there is an equation of the form $$1 = \sum_{i \in J} g_i f_i \qquad (g_i \in A)$$
+where $J$ is some finite subset of $I$. Then the $X_{f_i}$ ($i \in J$) cover $X$.\]
 
 ##### Solution
+
+
 
 ---
 
@@ -312,7 +330,7 @@ i) For each $f \in A$, the set $X_f$ (Exercise 17) is both open and closed in $X
 
 ii) Let $f_1, \ldots, f_n \in A$. Show that $X_{f_1} \cup \cdots \cup X_{f_n} = X_f$ for some $f \in A$.
 
-iii) The sets $X_f$ are the only subsets of $X$ which are both open and closed. [Let $Y \subseteq X$ be both open and closed. Since $Y$ is open, it is a union of basic open sets $X_f$. Since $Y$ is closed and $X$ is quasi-compact (Exercise 17), $Y$ is quasi-compact. Hence $Y$ is a finite union of basic open sets; now use (ii) above.]
+iii) The sets $X_f$ are the only subsets of $X$ which are both open and closed. \[Let $Y \subseteq X$ be both open and closed. Since $Y$ is open, it is a union of basic open sets $X_f$. Since $Y$ is closed and $X$ is quasi-compact (Exercise 17), $Y$ is quasi-compact. Hence $Y$ is a finite union of basic open sets; now use (ii) above.\]
 
 iv) $X$ is a compact Hausdorff space.
 
@@ -338,7 +356,7 @@ $$a + b = (a \wedge b') \vee (a' \wedge b), \qquad ab = a \wedge b.$$
 
 Verify that in this way $L$ becomes a Boolean ring, say $A(L)$.
 
-Conversely, starting from a Boolean ring $A$, define an ordering on $A$ as follows: $a \le b$ means that $a = ab$. Show that, with respect to this ordering, $A$ is a Boolean lattice. [The sup and inf are given by $a \vee b = a + b + ab$ and $a \wedge b = ab$, and the complement by $a' = 1 - a$.] In this way we obtain a one-to-one correspondence between (isomorphism classes of) Boolean rings and (isomorphism classes of) Boolean lattices.
+Conversely, starting from a Boolean ring $A$, define an ordering on $A$ as follows: $a \le b$ means that $a = ab$. Show that, with respect to this ordering, $A$ is a Boolean lattice. \[The sup and inf are given by $a \vee b = a + b + ab$ and $a \wedge b = ab$, and the complement by $a' = 1 - a$.\] In this way we obtain a one-to-one correspondence between (isomorphism classes of) Boolean rings and (isomorphism classes of) Boolean lattices.
 
 ##### Solution
 

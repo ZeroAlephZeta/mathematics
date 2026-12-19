@@ -49,7 +49,7 @@ This can be made even shorter and easier.
 
 ### The subspace lattice
 
-For a vector space $V$ over $\mathbb{F}$, the collection $\mathrm{Gr}(V)$ of all subspaces of $V$ forms a [[Lattice|lattice]] with respect to the containment relation.
+For a vector space $V$ over $\mathbb{F}$, the collection $\mathrm{Sub}(V)$ of all subspaces of $V$ forms a [[Lattice|lattice]] with respect to the containment relation.
 
 >[!proposition]- Intersection is a subspace
 > Given a vector space $V$ over $\mathbb{F}$ and a non-empty collection $\mathcal{S}$ of subspaces of $V$, the intersection $\bigcap \mathcal{S}$ is also a subspace of $V$.
@@ -80,19 +80,19 @@ For a vector space $V$ over $\mathbb{F}$, the collection $\mathrm{Gr}(V)$ of all
 > From the definition, it is clear that the sum and intersection of subspaces is commutative and associative as a binary operation, moreover, for any permutation (bijection) $\sigma:I\to I$ of the indexing set, the following holds trivially: $$  \sum_{i\in I} U_{i} = \sum_{i\in I} U_{\sigma(i)}\coloneqq \sum_{\sigma(i)\in I} U_{\sigma(i)} \quad \text{and}\quad \bigcap_{i\in I}U_{i} = \bigcap_{i\in I}U_{\sigma(i)}.  $$
 
 >[!theorem]+ Subspace lattice
-> The set $\mathrm{Gr}(V)$ of all subspaces of a vector space $V$ over $\mathbb{F}$, ordered by set inclusion, forms a [[Lattice|complete lattice]], with joins and meets being equal to sums and intersections of subspaces respectively:
-> $$  \bigvee \mathcal{S} = \sum_{U\in \mathcal{S}} U \quad \text{and}\quad \bigwedge\mathcal{S} = \bigcap \mathcal{S}, \quad \forall \mathcal{S}\subseteq \mathrm{Gr}(V).   $$
+> The set $\mathrm{Sub}(V)$ of all subspaces of a vector space $V$ over $\mathbb{F}$, ordered by set inclusion, forms a [[Lattice|complete lattice]], with joins and meets being equal to sums and intersections of subspaces respectively:
+> $$  \bigvee \mathcal{S} = \sum_{U\in \mathcal{S}} U \quad \text{and}\quad \bigwedge\mathcal{S} = \bigcap \mathcal{S}, \quad \forall \mathcal{S}\subseteq \mathrm{Sub}(V).   $$
 
 >[!proof]-
-> Firstly, we show that the sum of a collection of subspaces is the smallest (minimum) subspace containing the subspaces in the collection, i.e. for a collection $\left\{ U_{i}\mid i\in I \right\}\subseteq \mathrm{Gr}(V)$, if there is $U\in \mathrm{Gr}(V)$ such that $U_{i}\subseteq U$ for all $i\in I$, then $\sum_{i\in I}U_{i}\subseteq U$.
+> Firstly, we show that the sum of a collection of subspaces is the smallest (minimum) subspace containing the subspaces in the collection, i.e. for a collection $\left\{ U_{i}\mid i\in I \right\}\subseteq \mathrm{Sub}(V)$, if there is $U\in \mathrm{Sub}(V)$ such that $U_{i}\subseteq U$ for all $i\in I$, then $\sum_{i\in I}U_{i}\subseteq U$.
 > >[!proof]- 
-> > We have [[Subspaces#^81e379|seen]] that if $\left\{ U_{i} \right\}\subseteq \mathrm{Gr}(V)$ then $\sum U_{i}\in \mathrm{Gr}(V)$. Suppose there is $U\in \mathrm{Gr}(V)$ such that $U_{i}\subseteq U$ for each $i\in I$, then for any collection $\left\{ u_{i}\in U_{i}\mid i\in I \right\}$ of finite suport, $\sum u_{i}$ is a finite linear combination of vectors in $U$, so $\sum u_{i}\in U$, [[Subspaces#^91a08e|therefore]] $\sum U_{i}\subseteq U$. <p align="Right">$\blacksquare$</p>
+> > We have [[Subspaces#^81e379|seen]] that if $\left\{ U_{i} \right\}\subseteq \mathrm{Sub}(V)$ then $\sum U_{i}\in \mathrm{Sub}(V)$. Suppose there is $U\in \mathrm{Sub}(V)$ such that $U_{i}\subseteq U$ for each $i\in I$, then for any collection $\left\{ u_{i}\in U_{i}\mid i\in I \right\}$ of finite suport, $\sum u_{i}$ is a finite linear combination of vectors in $U$, so $\sum u_{i}\in U$, [[Subspaces#^91a08e|therefore]] $\sum U_{i}\subseteq U$. <p align="Right">$\blacksquare$</p>
 > 
-> Secondly, we have to show that for any collection $\mathcal{S}\subseteq \mathrm{Gr} (V)$, $\bigcap \mathcal{S}$ is the largest (maximum) subspace contained in every $U\in \mathcal{S}$, i.e. if there is $W\in \mathrm{Gr} (V)$ such that $W\subseteq U$ for all $U\in \mathcal{S}$, then $W\subseteq \bigcap \mathcal{S}$.
+> Secondly, we have to show that for any collection $\mathcal{S}\subseteq \mathrm{Sub} (V)$, $\bigcap \mathcal{S}$ is the largest (maximum) subspace contained in every $U\in \mathcal{S}$, i.e. if there is $W\in \mathrm{Sub} (V)$ such that $W\subseteq U$ for all $U\in \mathcal{S}$, then $W\subseteq \bigcap \mathcal{S}$.
 > >[!proof]- 
-> > We have [[Subspaces#^9e7285|seen]] that for $\mathcal{S}\subseteq \mathrm{Gr} (V)$, $\bigcap \mathcal{S}\in \mathrm{Gr} (V)$. Now suppose $W\in \mathrm{Gr} (V)$ such that $W\subseteq U$ for all $U\in \mathcal{S}$. Then for any $w\in W$, we have $w\in U$ for all $U\in \mathcal{S}$, therefore $w\in \bigcap \mathcal{S}$. Therefore $W\subseteq \bigcap \mathcal{S}$. <p align="Right">$\blacksquare$</p>
+> > We have [[Subspaces#^9e7285|seen]] that for $\mathcal{S}\subseteq \mathrm{Sub} (V)$, $\bigcap \mathcal{S}\in \mathrm{Sub} (V)$. Now suppose $W\in \mathrm{Sub} (V)$ such that $W\subseteq U$ for all $U\in \mathcal{S}$. Then for any $w\in W$, we have $w\in U$ for all $U\in \mathcal{S}$, therefore $w\in \bigcap \mathcal{S}$. Therefore $W\subseteq \bigcap \mathcal{S}$. <p align="Right">$\blacksquare$</p>
 > 
-> Therefore $\mathrm{Gr} (V)$ ordered by subsset inclusion forms a complete lattice. <div style="text-align: right;"> Q.E.D.  </div>
+> Therefore $\mathrm{Sub} (V)$ ordered by subsset inclusion forms a complete lattice. <div style="text-align: right;"> Q.E.D.  </div>
 
 >[!example]+ Counterexample to distributivity
 > The subspace lattice is not distributive, unless the space has dimension $1$ or $0$. For a counterexample, consider the following subspaces of $\mathbb{R}^{2}$: $$  U\coloneqq \left\{ (x,y)\in \mathbb{R}^{2} \mid  x=y \right\}, \quad V = \left\{ (x,y)\in \mathbb{R}^{2} \mid y=0 \right\},\quad W=\left\{ (x,y)\in \mathbb{R}^{2}\mid x=0 \right\}.  $$
@@ -101,7 +101,7 @@ For a vector space $V$ over $\mathbb{F}$, the collection $\mathrm{Gr}(V)$ of all
 However, not all is lost.
 
 >[!proposition]- Subdistributivity
-> For any collection $\left\{ \left\{ V_{i,\lambda}\in \mathrm{Gr}(V) \mid\lambda\in\Lambda_{i} \right\} : i\in I \right\}$ subspaces of $V$, the following holds:
+> For any collection $\left\{ \left\{ V_{i,\lambda}\in \mathrm{Sub}(V) \mid\lambda\in\Lambda_{i} \right\} : i\in I \right\}$ subspaces of $V$, the following holds:
 >  $$ \sum_{f\in \prod \Lambda_{i} } \bigcap_{i\in I} V_{i,f(i)} \subseteq \bigcap_{i\in I} \sum_{\lambda\in\Lambda_{i}} V_{i,\lambda}.    $$
 
 >[!proof]-
@@ -109,7 +109,7 @@ However, not all is lost.
 > For each $i\in I$ and $\lambda\in\Lambda_{i}$, define $v_{i,\lambda}\coloneqq \displaystyle{  \sum_{f(i)=\lambda} v_{f}  }$ where the sum is taken over all $f\in \prod \Lambda_{i}$ such that $f(i)=\lambda$. (*The sum is always (unnecessarily) nonempty.*) This gives a well-defined collection with finite support since there are only finitely many $f\in \prod \Lambda_{i}$ such that $v_{f}\ne 0$ such that $v= \sum_{\lambda} v_{i, \lambda}$, so for each $i\in I$, we see that $v\in \displaystyle{  \sum_{\lambda\in\Lambda_{i}} V_{i,\lambda}  }$, i.e. $v\in \bigcap_{i}\sum_{\lambda}V_{i,\lambda}$, hence we have the required inclusion. <p align="Right">$\blacksquare$</p>
 
 >[!corollary]+ Finite case
-> For subspaces $U_{1},U_{2},U_{3}\in \mathrm{Gr}(V)$ of a vector space $V$, the following inclusion holds:
+> For subspaces $U_{1},U_{2},U_{3}\in \mathrm{Sub}(V)$ of a vector space $V$, the following inclusion holds:
 > $$  (U_{1}\cap U_{2})+ (U_{1}\cap U_{3})\subseteq  U_{1}\cap (U_{2}+U_{3}).  $$
 > >[!proof]-
 > > Suppose $v\in(U_{1}\cap U_{2})+(U_{1}\cap U_{3})$. Then there are $v_{1}\in U_{1}\cap U_{2}$ and $v_{2}\in U_{1}\cap U_{3}$ such that $v=v_{1}+v_{2}$, i.e. $v=v_{1}+v_{2}\in U_{1}$, and there are $v_{1}\in U_{2}$ and $v_{2}\in U_{3}$ such that $v=v_{1}+v_{2}\in U_{2}+U_{3}$. Therefore $v\in U_{1}\cap(U_{2}+U_{3})$. <p align="Right">$\blacksquare$</p>
@@ -117,10 +117,10 @@ However, not all is lost.
 ^56740e
 
 >[!proposition]+ Modular law
-> The subspace lattice $\mathrm{Gr}(V)$ of a vector space $V$ is modular, i.e. if $U_{1}\subseteq U_{2}\in \mathrm{Gr}(V)$ then, $$  U_{1} +(W\cap  U_{2})= (U_{1}+W)\cap U_{2}, \quad \forall W\in \mathrm{Gr}(V).  $$
+> The subspace lattice $\mathrm{Sub}(V)$ of a vector space $V$ is modular, i.e. if $U_{1}\subseteq U_{2}\in \mathrm{Sub}(V)$ then, $$  U_{1} +(W\cap  U_{2})= (U_{1}+W)\cap U_{2}, \quad \forall W\in \mathrm{Sub}(V).  $$
 
 >[!proof]-
-> Suppose $U_{1}\subseteq U_{2}\in \mathrm{Gr}(V)$, let $W\in \mathrm{Gr}(V)$. We know by [[Subspaces#^56740e|subdistributivity]] that $$  U_{1}+(W\cap U_{2})= (U_{1}\cap U_{2})+(W\cap U_{2}) \subseteq  (U_{1}+W)\cap U_{2}.  $$
+> Suppose $U_{1}\subseteq U_{2}\in \mathrm{Sub}(V)$, let $W\in \mathrm{Sub}(V)$. We know by [[Subspaces#^56740e|subdistributivity]] that $$  U_{1}+(W\cap U_{2})= (U_{1}\cap U_{2})+(W\cap U_{2}) \subseteq  (U_{1}+W)\cap U_{2}.  $$
 > Let $v\in(U_{1}+W)\cap U_{2}$. Then $v\in U_{2}$ and there is $v_{1}\in U_{1}\subseteq U_{2}$ and $v_{2}\in W$ such that $v=v_{1}+v_{2}$. So $v_{2}=v-v_{1}\in U_{2}$ as well, i.e. $v_{1}\in U_{1}$ and $v_{2}\in W\cap U_{2}$. Therefore $v\in U_{1}+(W\cap U_{2})$, and the other inclusion holds as well. <p align="Right">$\blacksquare$</p>
 
 ### Independence
