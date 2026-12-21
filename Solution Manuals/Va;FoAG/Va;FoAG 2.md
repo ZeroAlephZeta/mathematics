@@ -224,10 +224,15 @@ Show that this is a sheaf of sets on $X$. This sheaf is called "sheaf $\mathcal{
 ##### Solution
 
 Note that for $W\subseteq U$ and $\mathscr{F}$ on $X$, we have $\mathscr{F}|_{U}(W)=\mathscr{F}(W)$. For $V\subseteq U$, define the restriction $\mathrm{Hom}(\mathscr{F}|_{U}, \mathscr{G}|_{U})\to\mathrm{Hom}(\mathscr{F}|_{V}, \mathscr{G}|_{V})$ by $$  \phi \mapsto \phi^{V}\coloneqq \left\{ \phi_{W} \mid W\subseteq V \right\}.  $$
-This essentially chooses a subfamily from the family $\phi=\left\{ \phi_{W}\mid W\subseteq U \right\}$. This shows that the restrictions commute appropriately, making $\mathcal{Hom}(\mathscr{F},\mathscr{G})$ a presheaf on $X$. Now given any cover $\left\{ U_{i} \right\}_{i\in I}$ of $U$, we want to establish a bijection (of sets) $$  \mathrm{Hom}(\mathscr{F}|_{U}, \mathscr{G}|_{U})\cong \varprojlim \mathrm{Hom}(\mathscr{F}|_{U_{i}}, \mathscr{G}|_{U_{i}}) = \left\{ (\varphi_{i})_{i\in I} \mid \varphi_{i}^{U_{i}\cap U_{j}}=\varphi_{j}^{U_{i}\cap U_{j}},\; \forall i,j\in I  \right\} .  $$
-Let this bijection send $(\varphi_{i})_{i\in I}$ to $\varphi=\left\{ \varphi_{V} \mid V\subseteq U \right\}$, with $\varphi_{V}$ defined as follows.
-From the given conditions, we have $(\varphi_{i,U_{i}\cap V})_{i\in I}$ such that the restrictions to the intersection coincide, i.e. $$  \varphi_{i,U_{i}\cap U_{j}\cap V}^{U_{i}\cap U_{j}}=\varphi_{j,U_{i}\cap U_{j}\cap V}^{U_{i}\cap U_{j}},\quad \forall i,j\in I,  $$
-gluing how? #d
+This essentially chooses a subfamily from the family $\phi=\left\{ \phi_{W}\mid W\subseteq U \right\}$. This shows that the restrictions commute appropriately, making $\mathcal{Hom}(\mathscr{F},\mathscr{G})$ a presheaf on $X$.
+
+Given any cover $\left\{ U_{i} \right\}_{i\in I}$ of $X$ and $\alpha,\beta\in \mathcal{H}om(\mathscr{F},\mathscr{G})(X)=\mathrm{Hom}(\mathscr{F}, \mathscr{G})$ such that $\operatorname{res}_{U_{i}}\alpha=\operatorname{res}_{U_{i}}\beta$ for all $i\in I$. Looking at the components we see that $\alpha_{V}=\beta_{V}$ for all $V\subseteq U_{i}$ and $i\in I$. Let $V\subseteq X$ be open. Then $$\alpha_{V\cap U_{i}}=\beta_{V\cap U_{i}}:\mathscr{F}(V\cap U_{i})\to \mathscr{G}(V\cap U_{i})$$
+for all $i\in I$. Composing these maps with the restriction maps we see obtain two equal families of maps $$   \begin{rcases}  \hat{\alpha}_{i} \coloneqq \alpha_{V\cap U_{i}}\circ \operatorname{res} _{V,V\cap U_{i}}  \\
+\hat{\beta}_{i}\coloneqq \beta_{V\cap U_{i}}\circ \operatorname{res}_{V,V\cap U_{i}}   \end{rcases} : \mathscr{F}(V) \to \mathscr{G}(V\cap U_{i}), \quad \forall i\in I  $$
+and since $\mathscr{G}$ is a sheaf, this gives us a unique map $\gamma:\mathscr{F}(V)\to \mathscr{G}(V)$ such that $\operatorname{res}_{V,V\cap U_{i}}\circ\gamma=\hat{\alpha}_{i}=\hat{\beta}_{i}$. Now, we know that both $\alpha_{V}$ and $\beta_{V}$ are maps that satisfy this condition. Therefore $\alpha_{V}=\beta_{V}$ for all $V\in \mathcal{T}_{X}$. Therefore $\alpha=\beta$.
+
+Now suppose we have $\alpha^{i}\in \mathcal{H}om(\mathscr{F},\mathscr{G})(U_{i})$ such that $\alpha^{i}\vert_{U_{i}\cap U_{j}}=\alpha^{j}\vert_{U_{i}\cap U_{j}}$, whence the morphisms are given by families $\left\{ \alpha^{i}_{W} \right\}_{W\subseteq U_{i}}$, we see that $\alpha^{i}_{V}=\alpha^{j}_{V}$ for all $V\subseteq U_{i}\cap U_{j}$. Then we obtain a family of maps $$\left\{ \alpha^{i}_{V\cap U_{i}}\cap \operatorname{res}_{V,V\cap U_{i}} : \mathscr{F}(V)\to \mathscr{G}(V\cap U_{i}) \right\}_{i\in I}$$
+which, since $\mathscr{G}$ is a sheaf, uniquely gives us a map $\alpha_{V}:\mathscr{F}(V)\to \mathscr{G}(V)$ such that $\operatorname{res}_{V,V\cap U_{i}}\circ\alpha_{V}=\alpha^{i}_{V,V\cap U_{i}}\circ\operatorname{res}_{V,V\cap U_{i}}$. Therefore we obtain a morphism $\alpha: \mathscr{F}\Rightarrow \mathscr{G}$ i.e. $\alpha\in \mathrm{Hom}(\mathscr{F}, \mathscr{G})$. Moreover, by the sheaf condition on $\mathscr{G}$ we see that this $\alpha$ is unique.
 
 ---
 
@@ -280,7 +285,7 @@ Show that $\operatorname{ker}_{\text{pre}}\varphi$ is a presheaf.
 
 ##### Solution
 
-
+We show that the restriction map $\operatorname{ker}(\varphi_{U})\to \operatorname{ker}(\varphi_{V})$ is well-defined. If $x\in \operatorname{ker}(\varphi_{U})$ then $\varphi_{U}(x)=0$, so $\operatorname{res}_{U,V}(\varphi_{U}(x))=\varphi_{V}(\operatorname{res}_{U,V}(x))$, so $\operatorname{res}_{U,V}(x)\in \operatorname{ker}(\varphi_{V})$. Then by the composition criteria of the restriction maps we see that $\operatorname{ker}\varphi$ is a presheaf.
 
 ---
 
@@ -292,6 +297,8 @@ Show that the presheaf cokernel satisfies the universal property of cokernels (D
 
 ##### Solution
 
+#d
+
 ---
 
 ### Exercise 2.3.G
@@ -302,6 +309,8 @@ Show (or observe) that for a topological space $X$ with open set $U$, $\mathscr{
 
 ##### Solution
 
+We show that $\operatorname{ev}_{U}:\mathscr{F}\mapsto \mathscr{F}(U)$ is exact. Given a short exact sequence $0\to \mathscr{F}\xrightarrow{\alpha} \mathscr{G}\xrightarrow{\beta} \mathscr{H}\to 0$ of $\mathsf{Ab}$-presheaves, we get a chain complex $0\to \mathscr{F}(U)\xrightarrow{\alpha_{U}} \mathscr{G}(U)\xrightarrow{\beta_{U}} \mathscr{H}(U)\to 0$. We know that $\operatorname{ker}\beta=\operatorname{ker}(\operatorname{coker}(\alpha))$, and since they are presheaves we see that $\operatorname{ker}(\beta_{U})=\operatorname{ker}(\operatorname{coker}(\alpha_{U}))$, hence the sequence is exact.
+
 ---
 
 ### Exercise 2.3.H
@@ -310,15 +319,21 @@ Show that a sequence $0\to \mathscr{F}_{1}\to \cdots \to \mathscr{F}_{n}\to 0$ i
 
 ##### Solution
 
+We show that if we have an exact sequence $\left\{ \alpha^{i} : \mathscr{F}_{i-1}\to \mathscr{F}_{i} \right\}_{i\in \mathbb{Z}}$ then the sequence $$\left\{ \alpha^{i}_{U}: \mathscr{F}_{i-1}(U)\to \mathscr{F}_{i}(U) \right\}_{i\in \mathbb{Z}}$$
+is also exact. This is exact at $i\in \mathbb{Z}$ if and only if the sequence $0\to\operatorname{ker}(\alpha^{i+1}_{U})\to \mathscr{F}_i(U)\to \operatorname{coker}(\alpha^{i}_{U})\to 0$ is exact, which is exact by the [[#Exercise 2.3.G|previous exercise]] (and the fact that the given sequence of $\mathscr{F}_{i}$ is exact). Therefore $\left\{ \alpha^{i}_{U} \right\}_{i\in \mathbb{Z}}$ is exact.
+
 ----
 
 ### Exercise 2.3.I
 
 *Important*
 
-Suppose $\varphi:\mathscr{F}\to \mathscr{G}$ is a morphism of sheaves. Show that the presheaf kernel $\operatorname{ker}^{pre}\varphi$ is in fact a sheaf. Show that it satisfies the universal property of kernels (Definition 1.5.4).
+Suppose $\varphi:\mathscr{F}\to \mathscr{G}$ is a morphism of sheaves. Show that the presheaf kernel $\operatorname{ker}\varphi$ is in fact a sheaf. Show that it satisfies the universal property of kernels (Definition 1.5.4).
 
 ##### Solution
+
+Consider an open cover $\left\{ U_{i} \right\}_{i\in I}$ and $\varphi\in \mathrm{Hom}_{\mathcal{C}_{X}}(\mathscr{F}, \mathscr{G})$. Let $A\in \mathcal{C}$ with family of maps $\left\{ f_{i}: A\to \operatorname{ker}(\varphi_{U_{i}}) \right\}_{i\in I}$. Composing with $\left\{ \iota_{U_{i}}: \operatorname{ker}(\varphi_{U_{i}})\hookrightarrow \mathscr{F}(U_{i}) \right\}_{i\in I}$ we get a family of maps $$  \left\{ \tilde{f}_{i}: A\to \mathscr{F}(U_{i})  \right\}_{i\in I}  $$
+which gives us a unique map $\tilde{f}: A\to \mathscr{F}(U_{i})$ such that $\tilde{f}_{i}=\operatorname{res}_{U_{i}}\circ \tilde{f}$ for all $i\in I$. Moreover, we know that $\varphi_{U_{i}}\circ\tilde{f}_{i}=0$, hence since $\mathscr{G}$ is also a sheaf we see that $\varphi_{X}\circ\tilde{f}=0$. Therefore $\tilde{f}$ factors through a unique map $f: A\to \operatorname{ker}(\varphi_{X})$ such that $\tilde{f}=\iota_{X}\circ f$. This map is unique because all previous maps were unique.
 
 ---
 
@@ -330,6 +345,8 @@ Let $X$ be $\mathbb{C}$ with the classical topology, let $\mathcal{O}_{X}$ be th
 where $\underline{\mathbb{Z}}\to \mathcal{O}_{X}$ is the natural inclusion and $\mathcal{O}_{X}\to \mathscr{F}$ is given by $f\mapsto \operatorname{exp}(2\pi if)$. (Be sure to verify exactness.) Show that $\mathscr{F}$ is not a sheaf.
 
 ##### Solution
+
+#d
 
 ---
 
