@@ -16,7 +16,9 @@ We show that the complement $\mathscr{O}_{p}\setminus \mathfrak{m}_{p}$ is the g
 
 ---
 
-### Exercise 2.1.B. *For those with differential geometric background*
+### Exercise 2.1.B. 
+
+*For those with differential geometric background*
 
 Show that $\mathfrak{m}_{p} /\mathfrak{m}_{p}^{2}$ is the cotangent space at $p$ of whatever manifold we are taking the sheaf on.
 
@@ -26,7 +28,9 @@ Show that $\mathfrak{m}_{p} /\mathfrak{m}_{p}^{2}$ is the cotangent space at $p$
 
 ## Section 2.2. Definition of sheaf and presheaf
 
-### Exercise 2.2.A. *For category-lovers*
+### Exercise 2.2.A. 
+
+*For category-lovers*
 
 Given any topological space $X$, we have a “category of open sets” (Example 1.1.9), where the objects are the open sets and the morphisms are inclusions. Verify that the data of a presheaf is precisely the data of a contravariant functor from the category of open sets of $X$ to the category of sets.
 
@@ -40,7 +44,9 @@ Now given any functor $F:\mathcal{T}^{\mathrm{op}}\to \mathsf{Set}$, for each op
 
 ---
 
-### Exercise 2.2.B. *Unimportant*
+### Exercise 2.2.B. 
+
+*Unimportant*
 
 he following are presheaves on $\mathbb{C}$ (with the classical topology), but not sheaves:
 1. bounded functions,
@@ -74,11 +80,13 @@ https://math.stackexchange.com/q/3268691/1607483
 ##### Solution
 
 1. Let $X$ be the manifold and let $\mathscr{F}:\mathcal{T}_{X}\to \mathsf{Set}$ be the corresponding functor that we want to prove is a sheaf. If $f\in \mathscr{F}(U)$ then restricting $f$ to $U$ gives $f$. If we restrict $f$ twice then the result is the same as restricting to the smallest of the three open sets at hand. If we have an open cover $\left\{ U_{i} \right\}_{i\in I}$ of $X$, then for each point $x\in X$, say $x\in U_{i}$, and if $f_{1}|_{U_{i}}f_{2}|_{U_{i}}$ then $f_{1}(x)=f_{2}(x)$, for all $x\in X$. Therefore $f_{1}=f_{2}$ on $X$. Moreover, considering any open cover $\left\{ U_{i} \right\}_{i\in I}$ of $U$, let $x\in U_{i}$. Define $f(x)\coloneqq f_{i}(x)$. If $x\in U_{i}\cap U_{j}$, then necessarily $f_{i}(x)=f_{j}(x)$, but that is true since $f_{i}|_{U_{i}\cap U_{j}}=f_{j}|_{U_{i}\cap U_{j}}$. Therefore we have a function $f$ on $U$ itself. This holds for all functions, smooth, analytic, continuous, etc. Finally, restrictions of smooth, continuous, or analytic functions are smooth, continuous, and analytic respectively.
-2. 
+2. The functor $\mathcal{C}: \mathcal{T}^{\mathrm{op}}\to \mathsf{Set}$ is representable, as $\mathcal{C}=\mathrm{Hom}_{\mathsf{Top}}(-, \mathbb{R})$. Therefore it commutes with limits and is a sheaf.
 
 ---
 
-### Exercise 2.2.E *Constant Sheaves*
+### Exercise 2.2.E 
+
+*Constant Sheaves*
 
 Now let $\mathscr{F}(U)$ be the set of maps $U\to S$ that are locally constant, i.e., for any point $p$ in $U$, there is an open neighborhood of $p$ where the function is constant. Show that this is a sheaf.
 
@@ -110,11 +118,14 @@ This is a fancier version of the [[#Exercise 2.2.F|previous exercise]].
 
 ##### Solution
 
+1. 
 2. A topological group $Y$ is a group object in $\mathsf{Top}$. Therefore $\mathrm{Hom}_{\mathsf{Top}}(-, Y)$ is a group-valued functor. Since it is contravariant and representable, it is a sheaf of groups.
 
 ---
 
-### Exercise 2.2.H *Pushforward Sheaf*
+### Exercise 2.2.H 
+
+*Pushforward Sheaf*
 
 Suppose $\pi: X\to Y$is a continuous map, and $\mathscr{F}$ is a presheaf on $X$. Then define a presheaf $\pi_{*}\mathscr{F}$ on $Y$ by $\pi_{*}\mathscr{F}(V)=\mathscr{F}(\pi ^{-1}(V))$, where $V$ is an open subset of $Y$. Show that $\pi_{*}\mathscr{F}$ is a presheaf on $Y$, and is a sheaf if $\mathscr{F}$ is.
 
@@ -124,13 +135,19 @@ If $\pi:X\to Y$ is continuous and $\mathcal{T}_{X}$ and $\mathcal{T}_{Y}$ are th
 
 ---
 
-### Exercise 2.2.I *Pushforward induces maps of stalks*
+### Exercise 2.2.I 
+
+*Pushforward induces maps of stalks*
 
 Suppose $\pi: X\to Y$ is a continuous map, and $\mathscr{F}$ is a sheaf of sets (or rings or $A$-modules) on $X$. If $\pi(p)=q$, describe the natural morphism of stalks $(\pi_{*}\mathscr{F})_{q}\to \mathscr{F}_{p}$.
 
-##### Solution
+##### Solution 1
 
 We consider the following mapping: for each equivalence class $[s,V]\in (\pi_{*}\mathscr{F})_{q}$, we have $s\in \mathscr{F}(\pi ^{-1}(V))$. So we map $[s,V]$ to $[s,\pi ^{-1}(V)]$. This is independent of the choice of representative because if $(s_{1},V_{1})\sim(s_{2},V_{2})$, then there is $V$ such that $s_{1}|_{V}=s_{2}|_{V}$. This means $s_{1}|_{\pi ^{-1}(V)}=s_{2}|_{\pi ^{-1}(V)}$ as well, so $(s_{1},\pi ^{-1}(V_{1}))\sim(s_{2},\pi ^{-1}(V_{2}))$.
+
+##### Solution 2
+
+For all $V\ni q$ there is a map $\mathscr{F}(\pi ^{-1}(V))\to \mathop{\operatorname{colim}}_{U\ni p}\mathscr{F}(U)$ giving us a map $$  (\pi_{\ast}\mathscr{F} )_{q} = \mathop{\operatorname{colim}} _{V\ni q} \pi_{\ast}\mathscr{F}(V) \to \mathop{\operatorname{colim}} _{U\ni p} \mathscr{F}(U) =\mathscr{F}_{p}.   $$
 
 ---
 
@@ -140,11 +157,41 @@ If $(X,\mathscr{O}_{X})$ is a ringed space and $\mathscr{F}$ is an $\mathscr{O}_
 
 ##### Solution
 
+The action maps
+```tikz
+\usepackage{tikz-cd}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\begin{document}
+  
+\begin{tikzcd}[scale=1,transform shape,column sep=7em, row sep=4em,cells={nodes={scale=1}},every label/.append style={font=\small},arrows={line width=0.7pt}]
+
+{\mathcal{O}_X(U) \times \mathcal{F}(U)}
+	\arrow[r]
+	\arrow[d,"\mathrm{res}_{U,V}"']
+& {\mathcal{F}(U)} 
+	\arrow[d,"\mathrm{res}_{U,V}"]
+\\ 
+
+{\mathcal{O}_X(V)\times \mathcal{F}(V)}
+	\arrow[r]
+& {\mathcal{F}(V)}
+
+\end{tikzcd} 
+
+\end{document}
+```
+ 
+ gives a bilinear morphism of $\mathsf{Ab}$-sheaves $\mathcal{O}_{X}\times \mathscr{F}\to \mathscr{F}$. Taking colimits we obtain a bilinear map $$ \mathop{\operatorname{colim}} _{U\ni p} \mathcal{O}_{X}(U) \times \mathscr{F}(U) = \mathcal{O}_{X,p}\times \mathscr{F}_{p}\to \mathscr{F}_{p} =\mathop{\operatorname{colim}} _{U\ni p} \mathscr{F}(U) ,  $$
+making $\mathscr{F}_{p}$ an $\mathcal{O}_{X,p}$-module.
+
 ---
 
 ## Section 2.3. Morphisms of presheaves and sheaves
 
-### Exercise 2.3.A *Morphisms of Sheaves Induce Morhpisms of Stalks*
+### Exercise 2.3.A 
+
+*Morphisms of Sheaves Induce Morhpisms of Stalks*
 
 If $\psi: \mathscr{F}\to \mathscr{G}$ is a morphism of presheaves on $X$, and $p\in X$, describe an induced morphism of stalks $\phi_{p}: \mathscr{F}_{p}\to \mathscr{G}_{p}$.
 
@@ -163,11 +210,13 @@ Suppose $\pi: X\to Y$ is a continuous map of topological spaces. Show that pushf
 
 ##### Solution
 
-Follows from [[#Exercise 2.2.H *Pushforward Sheaf*|this solution]].
+Follows from [[#Exercise 2.2.H|this solution]].
 
 ---
 
-### Exercise 2.3.C *Important: Sheaf $\mathcal{Hom}$*
+### Exercise 2.3.C 
+
+*Important: Sheaf $\mathcal{Hom}$*
 
 Suppose $\mathscr{F}$ and $\mathscr{G}$ are two sheaves of sets on $X$. (In fact, it will suffice that $\mathscr{F}$ is a presheaf.) Let $\mathcal{Hom}(\mathscr{F},\mathscr{G})$ be the collection of data $$  \mathcal{Hom}(\mathscr{F},\mathscr{G}) (U) \coloneqq \mathrm{Hom}_{\mathrm{Sh}(U) }(\mathscr{F}|_{U}, \mathscr{G}|_{U}) .  $$
 Show that this is a sheaf of sets on $X$. This sheaf is called "sheaf $\mathcal{Hom}$". It will be clear from your construction that, like $\mathrm{Hom}$, $\mathcal{Hom}$ is a contravariant functor in its first argument and a covariant functor in its second argument.
@@ -182,7 +231,9 @@ gluing how? #d
 
 ---
 
-### Exercise 2.3.D *Unimportant: Reality Check*
+### Exercise 2.3.D 
+
+*Unimportant: Reality Check*
 
 1. If $\mathscr{F}$ is a sheaf of sets on $X$, then show that $\mathcal{Hom}(\underline{1},\mathscr{F})\cong\mathscr{F}$, where $\underline{1}$ is the constant sheaf with values in the one-element set $1$.
 2. If $\mathscr{F}$ is a sheaf of Abelian groups on $X$, then show that $\mathcal{Hom}_{\mathsf{Ab}_{X}}(\underline{\mathbb{Z}}, \mathscr{F})\cong\mathscr{F}$.
@@ -194,7 +245,91 @@ gluing how? #d
    We obtain naturality by noticing that one side of the equation is $\mathrm{res}_{U,V}(\alpha_{U}(\ast))$ while the other side is $\alpha_{V}^{V}(\ast)$. These are in fact equal: $$  \alpha_{V}^{V}(\ast) = \alpha_{V}(\ast) = \mathrm{res}_{U,V}(\alpha_{U}(\ast) ) .   $$
 2. Again, natural transformations from $\underline{\mathbb{Z}}$ are uniquely determined by maps $\mathbb{Z}\to \mathscr{F}(W)$ for each $W\subseteq U$, and these maps are also determined by the maps $\mathbb{Z}\to \mathscr{F}(U)$ and the corresponding restrictions. And $\mathrm{Hom}_{\mathsf{Ab}}(\mathbb{Z}, G)\cong G$. Again, the isomorphism is given by $\alpha \mapsto\alpha_{U}(1)$.
    We obtain naturality by noticing that $$  \alpha_{V}^{V}(1) =\alpha_{V}(1) =\mathrm{res}_{U,V}(\alpha_{U}(1) ) .  $$
-3. #d 
+3. We show that $\mathrm{Hom}_{\mathcal{O}_{U}}(\mathcal{O}_{U}, \mathscr{F}\vert_{U})\cong\mathscr{F}\vert_{U}$ naturally in $U$. Any $\mathcal{O}_{U}$-linear morphism $\alpha: \mathcal{O}_{U}\Rightarrow \mathscr{F}\vert_{U}$ is a family $\left\{ \alpha_{V}\in \mathrm{Hom}_{\mathcal{O}_{U}(V)}(\mathcal{O}_{U}(V), \mathscr{F}\vert_{U}(V)) \right\}_{V\in \mathcal{T}_{U}}$ since $\mathcal{O}_{U}(V)=\mathcal{O}_{X}(V)$ and $\mathscr{F}\vert_{U}(V)=\mathscr{F}(V)$, we see that $\alpha$ is a family $\left\{ \alpha_{V} \in \mathrm{Hom}_{\mathcal{O}_{X}(V)}(\mathcal{O}_{X}(V), \mathscr{F}(V))  \right\}_{V\in \mathcal{T}_{U}}$ and such a family is the bijective image a family $\left\{ \hat{\alpha}_{V}\in \mathscr{F}(V) \right\}_{V\in \mathcal{T}_{U}}$ such that $\hat{\alpha}_{U}\mapsto \hat{\alpha}_{V}$ under the restriction $V\hookrightarrow U$. Therefore such a family is uniquely determined by one $\hat{\alpha}_{U}\in \mathscr{F}(U)$. Therefore the $\mathcal{O}_{U}$-linear morphisms $\mathcal{O}_{U}\Rightarrow \mathscr{F}\vert_{U}$ uniquely correspond to elements in $\mathscr{F}(U)$ under the map $$  \begin{cases}  \mathrm{Hom}_{\mathcal{O}_{U}}(\mathcal{O}_{U}, \mathscr{F}\vert_{U} ) \to \mathscr{F}(U) \\ \alpha \mapsto \alpha_{U}(1)   \end{cases}  $$
+   which is injective since $\alpha_{U}(1)=0$ implies $\alpha_{U}: \mathcal{O}_{X}(U)\to \mathscr{F}(U)$ is the zero map which is unique. Moreover, it is surjective since for any $x\in \mathscr{F}(U)$ we can define $\overline{x}: \mathcal{O}_{U}\Rightarrow \mathscr{F}\vert_{U}$ by $\overline{x}_{V}: r \mapsto \operatorname{res}_{U,V}(x)r$. Therefore we see that $\mathrm{Hom}_{\mathcal{O}_{U}}(\mathcal{O}_{U}, \mathscr{F}\vert_{U})\cong\mathscr{F}(U)$. To show naturality, we just chase $\alpha\in \mathrm{Hom}_{\mathcal{O}_{U}}(\mathcal{O}_{U}, \mathscr{F}\vert_{U})$ along the following diagram:
+   ```tikz
+   \usepackage{tikz-cd}
+   \usepackage{amsmath}
+   \usepackage{amsfonts}
+   \begin{document}
+     
+   \begin{tikzcd}[scale=1,transform shape,column sep=6em, row sep=4em,cells={nodes={scale=1}},every label/.append style={font=\small},arrows={line width=0.7pt}]
+   
+   \mathrm{Hom}_{\mathcal{O}_{U}}(\mathcal{O}_{U}, \mathcal{F}\vert_{U})
+	\arrow[r,"\operatorname{res}_{U,V}"]
+	\arrow[d,"\sim"']
+   & \mathrm{Hom}_{\mathcal{O}_{V}}(\mathcal{O}_{V}, \mathcal{F}\vert_{V})
+	\arrow[d,"\sim"]
+   \\ 
+   
+   \mathcal{F}(U)
+	\arrow[r,"\operatorname{res}_{U,V}"']
+   & \mathcal{F}(V)
+   
+   \end{tikzcd} 
+   
+   \end{document}
+   ```
+    The image of $\alpha$ long top-right is $\operatorname{res}_{U,V}(\alpha)_{V}(1)=\alpha_{V}(1)$ since $\operatorname{res}_{U,V}(\alpha)$ is just a smaller family than $\alpha$ and contains $\alpha_{V}$. The image along bottom-left is $\operatorname{res}_{U,V}(\alpha_{U}(1))=\operatorname{res}_{U,V}(\alpha_{U})(\operatorname{res}_{U,V}(1))=\alpha_{V}(1)$. Therefore the diagram commutes and the isomorphism above is natural in $U$. We have established that $$  \mathcal{Hom}_{\mathcal{O}_{X}}(\mathcal{O}_{X},\mathscr{F}) \cong \mathscr{F}.  $$
+
+---
+
+### Exercise 2.3.E
+
+Show that $\operatorname{ker}_{\text{pre}}\varphi$ is a presheaf.
+
+##### Solution
+
+
+
+---
+
+### Exercise 2.3.F 
+
+*The cokernel deserves it's name.*
+
+Show that the presheaf cokernel satisfies the universal property of cokernels (Definition 1.5.4) in the category of presheaves.
+
+##### Solution
+
+---
+
+### Exercise 2.3.G
+
+*Easy*
+
+Show (or observe) that for a topological space $X$ with open set $U$, $\mathscr{F}\mapsto \mathscr{F}(U)$ gives a functor from presheaves of abelian groups on $X$, $\mathsf{Ab}_{X}^{\text{pre}}=[\mathcal{T}_{X}^{\mathrm{op}},\mathsf{Ab}]$ to abelian groups $\mathsf{Ab}$ Then show that this functor is exact.
+
+##### Solution
+
+---
+
+### Exercise 2.3.H
+
+Show that a sequence $0\to \mathscr{F}_{1}\to \cdots \to \mathscr{F}_{n}\to 0$ is exact if and only if $0\to \mathscr{F}_{1}(U) \to \cdots \to \mathscr{F}_{n}(U) \to 0$ is exact for all open $U$.
+
+##### Solution
+
+----
+
+### Exercise 2.3.I
+
+*Important*
+
+Suppose $\varphi:\mathscr{F}\to \mathscr{G}$ is a morphism of sheaves. Show that the presheaf kernel $\operatorname{ker}^{pre}\varphi$ is in fact a sheaf. Show that it satisfies the universal property of kernels (Definition 1.5.4).
+
+##### Solution
+
+---
+
+### Exercise 2.3.J
+
+*Important*
+
+Let $X$ be $\mathbb{C}$ with the classical topology, let $\mathcal{O}_{X}$ be the sheaf of holomorphic functions, and let $\mathscr{F}$ be the presheaf of functions admitting a holomorphic logarithm. Describe an exact sequence of presheaves on $X$: $$  0\to \underline{\mathbb{Z}}\to \mathcal{O}_{X}\to \mathscr{F}\to 0  $$
+where $\underline{\mathbb{Z}}\to \mathcal{O}_{X}$ is the natural inclusion and $\mathcal{O}_{X}\to \mathscr{F}$ is given by $f\mapsto \operatorname{exp}(2\pi if)$. (Be sure to verify exactness.) Show that $\mathscr{F}$ is not a sheaf.
+
+##### Solution
 
 ---
 

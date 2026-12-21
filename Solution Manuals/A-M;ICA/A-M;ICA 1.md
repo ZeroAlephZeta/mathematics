@@ -1,3 +1,8 @@
+---
+aliases:
+  - Chapter 1
+  - Rings and Ideals
+---
 ### Problem 1
 
 Let $x$ be a nilpotent element of a ring $A$. Show that $1 + x$ is a unit of $A$. Deduce that the sum of a nilpotent element and a unit is a unit.
@@ -233,7 +238,7 @@ For each $f \in A$, let $X_f$ denote the complement of $V(f)$ in $X = \operatorn
 
 The sets $X_f$ are called basic open sets of $X = \operatorname{Spec}(A)$.
 
-\[To prove (v), remark that it is enough to consider a covering of $X$ by basic open sets $X_{f_i}$ ($i \in I$). Show that the $f_i$ generate the unit ideal and hence that there is an equation of the form $$1 = \sum_{i \in J} g_i f_i \qquad (g_i \in A)$$
+\[To prove (5), remark that it is enough to consider a covering of $X$ by basic open sets $X_{f_i}$ ($i \in I$). Show that the $f_i$ generate the unit ideal and hence that there is an equation of the form $$1 = \sum_{i \in J} g_i f_i \qquad (g_i \in A)$$
 where $J$ is some finite subset of $I$. Then the $X_{f_i}$ ($i \in J$) cover $X$.\]
 
 ##### Solution
@@ -245,14 +250,10 @@ where $J$ is some finite subset of $I$. Then the $X_{f_i}$ ($i \in J$) cover $X$
 ### Problem 18
 
 For psychological reasons it is sometimes convenient to denote a prime ideal of $A$ by a letter such as $x$ or $y$ when thinking of it as a point of $X = \operatorname{Spec}(A)$. When thinking of $x$ as a prime ideal of $A$, we denote it by $\mathfrak{p}_x$ (logically, of course, it is the same thing). Show that
-
-i) the set $\{x\}$ is closed (we say that $x$ is a "closed point") in $\operatorname{Spec}(A) \iff \mathfrak{p}_x$ is maximal;
-
-ii) $\overline{\{x\}} = V(\mathfrak{p}_x)$;
-
-iii) $y \in \overline{\{x\}} \iff \mathfrak{p}_x \subseteq \mathfrak{p}_y$;
-
-iv) $X$ is a $T_0$-space (this means that if $x, y$ are distinct points of $X$, then either there is a neighborhood of $x$ which does not contain $y$, or else there is a neighborhood of $y$ which does not contain $x$).
+1. the set $\{x\}$ is closed (we say that $x$ is a "closed point") in $\operatorname{Spec}(A) \iff \mathfrak{p}_x$ is maximal;
+2. $\overline{\{x\}} = V(\mathfrak{p}_x)$;
+3. $y \in \overline{\{x\}} \iff \mathfrak{p}_x \subseteq \mathfrak{p}_y$;
+4. $X$ is a $T_0$-space (this means that if $x, y$ are distinct points of $X$, then either there is a neighborhood of $x$ which does not contain $y$, or else there is a neighborhood of $y$ which does not contain $x$).
 
 ##### Solution
 
@@ -269,14 +270,10 @@ A topological space $X$ is said to be irreducible if $X \neq \emptyset$ and if e
 ### Problem 20
 
 Let $X$ be a topological space.
-
-i) If $Y$ is an irreducible (Exercise 19) subspace of $X$, then the closure $\overline{Y}$ of $Y$ in $X$ is irreducible.
-
-ii) Every irreducible subspace of $X$ is contained in a maximal irreducible subspace.
-
-iii) The maximal irreducible subspaces of $X$ are closed and cover $X$. They are called the irreducible components of $X$. What are the irreducible components of a Hausdorff space?
-
-iv) If $A$ is a ring and $X = \operatorname{Spec}(A)$, then the irreducible components of $X$ are the closed sets $V(\mathfrak{p})$, where $\mathfrak{p}$ is a minimal prime ideal of $A$ (Exercise 8).
+1. If $Y$ is an irreducible (Exercise 19) subspace of $X$, then the closure $\overline{Y}$ of $Y$ in $X$ is irreducible.
+2. Every irreducible subspace of $X$ is contained in a maximal irreducible subspace.
+3. The maximal irreducible subspaces of $X$ are closed and cover $X$. They are called the irreducible components of $X$. What are the irreducible components of a Hausdorff space?
+4. If $A$ is a ring and $X = \operatorname{Spec}(A)$, then the irreducible components of $X$ are the closed sets $V(\mathfrak{p})$, where $\mathfrak{p}$ is a minimal prime ideal of $A$ (Exercise 8).
 
 ##### Solution
 
@@ -285,20 +282,13 @@ iv) If $A$ is a ring and $X = \operatorname{Spec}(A)$, then the irreducible comp
 ### Problem 21
 
 Let $\phi: A \to B$ be a ring homomorphism. Let $X = \operatorname{Spec}(A)$ and $Y = \operatorname{Spec}(B)$. If $\mathfrak{q} \in Y$ then $\phi^{-1}(\mathfrak{q})$ is a prime ideal of $A$, i.e., a point of $X$. Hence $\phi$ induces a mapping $\phi^*: Y \to X$. Show that
-
-i) If $f \in A$ then $\phi^{*-1}(X_f) = Y_{\phi(f)}$, and hence that $\phi^*$ is continuous.
-
-ii) If $\mathfrak{a}$ is an ideal of $A$, then $\phi^{*-1}(V(\mathfrak{a})) = V(\mathfrak{a}^e)$.
-
-iii) If $\mathfrak{b}$ is an ideal of $B$, then $\phi^*(V(\mathfrak{b})) = V(\mathfrak{b}^c)$.
-
-iv) If $\phi$ is surjective, then $\phi^*$ is a homeomorphism of $Y$ onto the closed subset $V(\operatorname{Ker}(\phi))$ of $X$. (In particular, $\operatorname{Spec}(A)$ and $\operatorname{Spec}(A/\mathfrak{N})$ (where $\mathfrak{N}$ is the nilradical of $A$) are naturally homeomorphic.)
-
-v) If $\phi$ is injective, then $\phi^*(Y)$ is dense in $X$. More precisely, $\phi^*(Y)$ is dense in $X \iff \operatorname{Ker}(\phi) \subseteq \mathfrak{N}$.
-
-vi) Let $\psi: B \to C$ be another ring homomorphism. Then $(\psi \circ \phi)^* = \phi^* \circ \psi^*$.
-
-vii) Let $A$ be an integral domain with just one non-zero prime ideal $\mathfrak{p}$, and let $K$ be the field of fractions of $A$. Let $B = (A/\mathfrak{p}) \times K$. Define $\phi: A \to B$ by $\phi(x) = (\bar{x}, x)$, where $\bar{x}$ is the image of $x$ in $A/\mathfrak{p}$. Show that $\phi^*$ is bijective but not a homeomorphism.
+1. If $f \in A$ then $\phi^{*-1}(X_f) = Y_{\phi(f)}$, and hence that $\phi^*$ is continuous.
+2. If $\mathfrak{a}$ is an ideal of $A$, then $\phi^{*-1}(V(\mathfrak{a})) = V(\mathfrak{a}^e)$.
+3. If $\mathfrak{b}$ is an ideal of $B$, then $\phi^*(V(\mathfrak{b})) = V(\mathfrak{b}^c)$.
+4. If $\phi$ is surjective, then $\phi^*$ is a homeomorphism of $Y$ onto the closed subset $V(\operatorname{Ker}(\phi))$ of $X$. (In particular, $\operatorname{Spec}(A)$ and $\operatorname{Spec}(A/\mathfrak{N})$ (where $\mathfrak{N}$ is the nilradical of $A$) are naturally homeomorphic.)
+5. If $\phi$ is injective, then $\phi^*(Y)$ is dense in $X$. More precisely, $\phi^*(Y)$ is dense in $X \iff \operatorname{Ker}(\phi) \subseteq \mathfrak{N}$.
+6. Let $\psi: B \to C$ be another ring homomorphism. Then $(\psi \circ \phi)^* = \phi^* \circ \psi^*$.
+7. Let $A$ be an integral domain with just one non-zero prime ideal $\mathfrak{p}$, and let $K$ be the field of fractions of $A$. Let $B = (A/\mathfrak{p}) \times K$. Define $\phi: A \to B$ by $\phi(x) = (\bar{x}, x)$, where $\bar{x}$ is the image of $x$ in $A/\mathfrak{p}$. Show that $\phi^*$ is bijective but not a homeomorphism.
 
 ##### Solution
 
@@ -309,12 +299,9 @@ vii) Let $A$ be an integral domain with just one non-zero prime ideal $\mathfrak
 Let $A = \prod_{i=1}^n A_i$ be the direct product of rings $A_i$. Show that $\operatorname{Spec}(A)$ is the disjoint union of open (and closed) subspaces $X_i$, where $X_i$ is canonically homeomorphic with $\operatorname{Spec}(A_i)$.
 
 Conversely, let $A$ be any ring. Show that the following statements are equivalent:
-
-i) $X = \operatorname{Spec}(A)$ is disconnected.
-
-ii) $A \cong A_1 \times A_2$ where neither of the rings $A_1, A_2$ is the zero ring.
-
-iii) $A$ contains an idempotent $\neq 0, 1$.
+1. $X = \operatorname{Spec}(A)$ is disconnected.
+2. $A \cong A_1 \times A_2$ where neither of the rings $A_1, A_2$ is the zero ring.
+3. $A$ contains an idempotent $\neq 0, 1$.
 
 In particular, the spectrum of a local ring is always connected (Exercise 12).
 
@@ -325,14 +312,10 @@ In particular, the spectrum of a local ring is always connected (Exercise 12).
 ### Problem 23
 
 Let $A$ be a Boolean ring (Exercise 11), and let $X = \operatorname{Spec}(A)$.
-
-i) For each $f \in A$, the set $X_f$ (Exercise 17) is both open and closed in $X$.
-
-ii) Let $f_1, \ldots, f_n \in A$. Show that $X_{f_1} \cup \cdots \cup X_{f_n} = X_f$ for some $f \in A$.
-
-iii) The sets $X_f$ are the only subsets of $X$ which are both open and closed. \[Let $Y \subseteq X$ be both open and closed. Since $Y$ is open, it is a union of basic open sets $X_f$. Since $Y$ is closed and $X$ is quasi-compact (Exercise 17), $Y$ is quasi-compact. Hence $Y$ is a finite union of basic open sets; now use (ii) above.\]
-
-iv) $X$ is a compact Hausdorff space.
+1. For each $f \in A$, the set $X_f$ (Exercise 17) is both open and closed in $X$.
+2. Let $f_1, \ldots, f_n \in A$. Show that $X_{f_1} \cup \cdots \cup X_{f_n} = X_f$ for some $f \in A$.
+3. The sets $X_f$ are the only subsets of $X$ which are both open and closed. \[Let $Y \subseteq X$ be both open and closed. Since $Y$ is open, it is a union of basic open sets $X_f$. Since $Y$ is closed and $X$ is quasi-compact (Exercise 17), $Y$ is quasi-compact. Hence $Y$ is a finite union of basic open sets; now use (ii) above.\]
+4. $X$ is a compact Hausdorff space.
 
 ##### Solution
 
@@ -341,19 +324,12 @@ iv) $X$ is a compact Hausdorff space.
 ### Problem 24
 
 Let $L$ be a lattice, in which the sup and inf of two elements $a, b$ are denoted by $a \vee b$ and $a \wedge b$ respectively. $L$ is a Boolean lattice (or Boolean algebra) if
-
-i) $L$ has a least element and a greatest element (denoted by $0, 1$ respectively).
-
-ii) Each of $\vee, \wedge$ is distributive over the other.
-
-iii) Each $a \in L$ has a unique "complement" $a' \in L$ such that $a \vee a' = 1$ and $a \wedge a' = 0$.
-
-(For example, the set of all subsets of a set, ordered by inclusion, is a Boolean lattice.)
+1. $L$ has a least element and a greatest element (denoted by $0, 1$ respectively).
+2. Each of $\vee, \wedge$ is distributive over the other.
+3. Each $a \in L$ has a unique "complement" $a' \in L$ such that $a \vee a' = 1$ and $a \wedge a' = 0$. (For example, the set of all subsets of a set, ordered by inclusion, is a Boolean lattice.)
 
 Let $L$ be a Boolean lattice. Define addition and multiplication in $L$ by the rules
-
 $$a + b = (a \wedge b') \vee (a' \wedge b), \qquad ab = a \wedge b.$$
-
 Verify that in this way $L$ becomes a Boolean ring, say $A(L)$.
 
 Conversely, starting from a Boolean ring $A$, define an ordering on $A$ as follows: $a \le b$ means that $a = ab$. Show that, with respect to this ordering, $A$ is a Boolean lattice. \[The sup and inf are given by $a \vee b = a + b + ab$ and $a \wedge b = ab$, and the complement by $a' = 1 - a$.\] In this way we obtain a one-to-one correspondence between (isomorphism classes of) Boolean rings and (isomorphism classes of) Boolean lattices.
@@ -376,29 +352,14 @@ Let $A$ be a ring. The subspace of $\operatorname{Spec}(A)$ consisting of the ma
 
 Let $X$ be a compact Hausdorff space and let $C(X)$ denote the ring of all real-valued continuous functions on $X$ (add and multiply functions by adding and multiplying their values). For each $x \in X$, let $\mathfrak{m}_x$ be the set of all $f \in C(X)$ such that $f(x) = 0$. The ideal $\mathfrak{m}_x$ is maximal, because it is the kernel of the (surjective) homomorphism $C(X) \to \mathbf{R}$ which takes $f$ to $f(x)$. If $\tilde{X}$ denotes $\operatorname{Max}(C(X))$, we have therefore defined a mapping $\mu: X \to \tilde{X}$, namely $x \mapsto \mathfrak{m}_x$. We shall show that $\mu$ is a homeomorphism of $X$ onto $\tilde{X}$.
 
-i) Let $\mathfrak{m}$ be any maximal ideal of $C(X)$, and let $V = V(\mathfrak{m})$ be the set of common zeros of the functions in $\mathfrak{m}$: that is,
-
-$$V = \{x \in X : f(x) = 0 \text{ for all } f \in \mathfrak{m}\}.$$
-
-Suppose that $V$ is empty. Then for each $x \in X$ there exists $f_x \in \mathfrak{m}$ such that $f_x(x) \neq 0$. Since $f_x$ is continuous, there is an open neighborhood $U_x$ of $x$ in $X$ on which $f_x$ does not vanish. By compactness a finite number of the neighborhoods, say $U_{x_1}, \ldots, U_{x_n}$, cover $X$. Let
-
-$$f = f_{x_1}^2 + \cdots + f_{x_n}^2.$$
-
-Then $f$ does not vanish at any point of $X$, hence is a unit in $C(X)$. But this contradicts $f \in \mathfrak{m}$, hence $V$ is not empty.
-
-Let $x$ be a point of $V$. Then $\mathfrak{m} \subseteq \mathfrak{m}_x$, hence $\mathfrak{m} = \mathfrak{m}_x$ because $\mathfrak{m}$ is maximal. Hence $\mu$ is surjective.
-
-ii) By Urysohn's lemma (this is the only non-trivial fact required in the argument) the continuous functions separate the points of $X$. Hence $x \neq y \implies \mathfrak{m}_x \neq \mathfrak{m}_y$, and therefore $\mu$ is injective.
-
-iii) Let $f \in C(X)$; let
-
-$$U_f = \{x \in X : f(x) \neq 0\}$$
-
-and let
-
-$$\tilde{U}_f = \{\mathfrak{m} \in \tilde{X} : f \notin \mathfrak{m}\}.$$
-
-Show that $\mu(U_f) = \tilde{U}_f$. The open sets $U_f$ (resp. $\tilde{U}_f$) form a basis of the topology of $X$ (resp. $\tilde{X}$) and therefore $\mu$ is a homeomorphism.
+1. Let $\mathfrak{m}$ be any maximal ideal of $C(X)$, and let $V = V(\mathfrak{m})$ be the set of common zeros of the functions in $\mathfrak{m}$: that is, $$V = \{x \in X : f(x) = 0 \text{ for all } f \in \mathfrak{m}\}.$$
+   Suppose that $V$ is empty. Then for each $x \in X$ there exists $f_x \in \mathfrak{m}$ such that $f_x(x) \neq 0$. Since $f_x$ is continuous, there is an open neighborhood $U_x$ of $x$ in $X$ on which $f_x$ does not vanish. By compactness a finite number of the neighborhoods, say $U_{x_1}, \ldots, U_{x_n}$, cover $X$. Let $$f = f_{x_1}^2 + \cdots + f_{x_n}^2.$$
+   Then $f$ does not vanish at any point of $X$, hence is a unit in $C(X)$. But this contradicts $f \in \mathfrak{m}$, hence $V$ is not empty. 
+	   Let $x$ be a point of $V$. Then $\mathfrak{m} \subseteq \mathfrak{m}_x$, hence $\mathfrak{m} = \mathfrak{m}_x$ because $\mathfrak{m}$ is maximal. Hence $\mu$ is surjective.
+2. By Urysohn's lemma (this is the only non-trivial fact required in the argument) the continuous functions separate the points of $X$. Hence $x \neq y \implies \mathfrak{m}_x \neq \mathfrak{m}_y$, and therefore $\mu$ is injective.
+3. Let $f \in C(X)$; let $$U_f = \{x \in X : f(x) \neq 0\}$$
+   and let $$\tilde{U}_f = \{\mathfrak{m} \in \tilde{X} : f \notin \mathfrak{m}\}.$$
+   Show that $\mu(U_f) = \tilde{U}_f$. The open sets $U_f$ (resp. $\tilde{U}_f$) form a basis of the topology of $X$ (resp. $\tilde{X}$) and therefore $\mu$ is a homeomorphism.
 
 Thus $X$ can be reconstructed from the ring of functions $C(X)$.
 
@@ -408,10 +369,7 @@ Thus $X$ can be reconstructed from the ring of functions $C(X)$.
 
 ### Problem 27
 
-Let $k$ be an algebraically closed field and let
-
-$$f_\alpha(t_1, \ldots, t_n) = 0$$
-
+Let $k$ be an algebraically closed field and let $$f_\alpha(t_1, \ldots, t_n) = 0$$
 be a set of polynomial equations in $n$ variables with coefficients in $k$. The set $X$ of all points $x = (x_1, \ldots, x_n) \in k^n$ which satisfy these equations is an affine algebraic variety.
 
 Consider the set of all polynomials $g \in k[t_1, \ldots, t_n]$ with the property that $g(x) = 0$ for all $x \in X$. This set is an ideal $I(X)$ in the polynomial ring, and is called the ideal of the variety $X$. The quotient ring
