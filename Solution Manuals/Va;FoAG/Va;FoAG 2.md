@@ -193,14 +193,14 @@ making $\mathscr{F}_{p}$ an $\mathcal{O}_{X,p}$-module.
 
 *Morphisms of Sheaves Induce Morhpisms of Stalks*
 
-If $\psi: \mathscr{F}\to \mathscr{G}$ is a morphism of presheaves on $X$, and $p\in X$, describe an induced morphism of stalks $\phi_{p}: \mathscr{F}_{p}\to \mathscr{G}_{p}$.
+If $\psi: \mathscr{F}\to \mathscr{G}$ is a morphism of presheaves on $X$, and $p\in X$, describe an induced morphism of stalks $\psi_{p}: \mathscr{F}_{p}\to \mathscr{G}_{p}$.
 
 ##### Solution
 
 Let $\mathcal{T}$ be the topology on $X$ and let $P\coloneqq{\left\{ p \right\}}^{\uparrow}$ be the open sets containing $p$. For this inclusion functor ${\left\{ p \right\}}^{\uparrow}=P\hookrightarrow\mathcal{T}$ there is a corresponding restriction functor $$\mathrm{Psh}(X)\twoheadrightarrow\mathrm{Psh}_{p}(X)\quad \text{and}\quad \mathrm{Sh}(X) \twoheadrightarrow \mathrm{Sh}_{p}(X) .$$
 Note that $\mathrm{Psh}(X)$ could be $[\mathcal{T}^{\mathrm{op}},\mathcal{C}]$ for any appropriate category $\mathcal{C}$, and similarly, $\mathrm{Sh}(X)$ is just a full subcategory of $\mathrm{Psh}(X)$. Moreover, $\mathrm{Psh}_{p}(X)$ is just $[P^{\mathrm{op}},\mathcal{C}]$. The image of $\mathrm{Sh}(X)$ under the restriction functor is precisely $\mathrm{Sh}_{p}(X)$. Therefore the colimit functor $\mathrm{colim}_{P}: \mathrm{Psh}_{p}(X)\to \mathcal{C}$ also restricts to $\mathrm{colim}_{P}:\mathrm{Sh}_{p}(X)\to \mathcal{C}$.
 
-If $\mathscr{F},\mathscr{G}\in \mathrm{Psh}(X)$, then $\mathscr{F}_{p}=\varinjlim \mathscr{F}|_{P}$ and $\mathscr{G}_{p}=\varinjlim\mathscr{G}|_{P}$. Any morphism $\phi: \mathscr{F}\to \mathscr{G}$ therefore gives a map $\phi_{p}: \mathscr{F}_{p}\to \mathscr{G}_{p}$. $$  [\mathcal{T}^{\mathrm{op}},\mathcal{C}] \stackrel{\mathrm{res}}{\longrightarrow} \mathrm{Psh}_{p}(X) \stackrel{\varinjlim }{\longrightarrow} \mathcal{C}.  $$
+If $\mathscr{F},\mathscr{G}\in \mathrm{Psh}(X)$, then $\mathscr{F}_{p}=\varinjlim \mathscr{F}|_{P}$ and $\mathscr{G}_{p}=\varinjlim\mathscr{G}|_{P}$. Any morphism $\phi: \mathscr{F}\to \mathscr{G}$ therefore gives a map $\psi_{p}: \mathscr{F}_{p}\to \mathscr{G}_{p}$. $$  [\mathcal{T}^{\mathrm{op}},\mathcal{C}] \stackrel{\mathrm{res}}{\longrightarrow} \mathrm{Psh}_{p}(X) \stackrel{\varinjlim }{\longrightarrow} \mathcal{C}.  $$
 
 ---
 
@@ -343,6 +343,447 @@ which gives us a unique map $\tilde{f}: A\to \mathscr{F}(U_{i})$ such that $\til
 
 Let $X$ be $\mathbb{C}$ with the classical topology, let $\mathcal{O}_{X}$ be the sheaf of holomorphic functions, and let $\mathscr{F}$ be the presheaf of functions admitting a holomorphic logarithm. Describe an exact sequence of presheaves on $X$: $$  0\to \underline{\mathbb{Z}}\to \mathcal{O}_{X}\to \mathscr{F}\to 0  $$
 where $\underline{\mathbb{Z}}\to \mathcal{O}_{X}$ is the natural inclusion and $\mathcal{O}_{X}\to \mathscr{F}$ is given by $f\mapsto \operatorname{exp}(2\pi if)$. (Be sure to verify exactness.) Show that $\mathscr{F}$ is not a sheaf.
+
+##### Solution
+
+#d
+
+---
+
+## Section 2.4 Properties determined at the level of stalks, and sheafification
+
+### Exercise 2.4.A
+
+*Easy Important: Sections are determined by germs*
+
+Prove that a section of a sheaf of sets is determined by its germs, i.e., the natural map $$  \mathscr{F}(U) \to \prod_{p\in U}\mathscr{F}_{p}   $$
+is injective.
+
+##### Solution
+
+The stalks being colimits gives us maps $\begin{cases} \mathscr{F}(U)\to \mathscr{F}_{p} \\ x \mapsto [x,U]_{p} \end{cases}$ which gives us a map $\mathscr{F}(U)\to \prod \mathscr{F}_{p}$, defined by $x\mapsto([x,U]_{p})_{p\in U}$. Suppse we have $x,y\in \mathscr{F}(U)$ such that $([x,U]_{p})_{p\in U}=([y,U]_{p})_{p\in U}$. Then $[x,U]_{p}=[y,U]_{p}$ for all $p\in U$. Then for all $p\in U$ there is $V_{p}\subseteq U$ such that $p\in V_{p}$ and $\operatorname{res}_{U,V_{p}}(x)=\operatorname{res}_{U,V_{p}}(y)$. Since $\left\{ V_{p} \right\}_{p\in U}$ forms a cover of $U$, so $x=y$. Therefore the map is injective. This holds for any separated presheaf with values in any category with a forgetful functor to $\mathsf{Set}$.
+
+---
+
+### Exercise 2.4.B
+
+*Important*
+
+Prove that any choice of compatible germs of a sheaf $\mathscr{F}$ of sets over $U$ is the image of a section of $\mathscr{F}$ over $U$.
+
+##### Solution
+
+Suppose $(s_{p})_{p\in U}$ are compatible germs. Then there is cover $\left\{ U_{i} \right\}_{i\in I}$ and sections $\left\{ f_{i}\in \mathscr{F}(U_{i}) \right\}_{i\in I}$ such that if $p\in U_{i}$ then image of $f_{i}$ in $\mathscr{F}_{p}$ is $s_{p}$. Let $i,j\in I$. If $U_{i}\cap U_{j}=\emptyset$ then $f_{i}\vert_{U_{i}\cap U_{j}}=f_{j}\vert_{U_{i}\cap U_{j}}$ trivially. Otherwise for all $p\in U_{i}\cap U_{j}$, we see that $(s_{p})_{p\in U_{i}\cap U_{j}}$ is the image of both $f_{i}\vert_{U_{i}\cap U_{j}}$ and $f_{j}\vert_{U_{i}\cap U_{j}}$. Therefore $f_{i}\vert_{U_{i}\cap U_{j}}=f_{j}\vert_{U_{i}\cap U_{j}}$ for all $i,j\in I$, and we can glue them to get $f\in \mathscr{F}(U)$ such that $f\vert_{U_{i}}=f_{i}$ for all $i\in I$, and the image of $f$ is $(s_{p})_{p\in U}$.
+
+---
+
+### Exercise 2.4.C
+
+*Morphisms are determined by stalks*
+
+If $\varphi_{1},\varphi_{2}:\mathscr{F}\to \mathscr{G}$ from a presheaf of sets $\mathscr{F}$ to a sheaf of sets $\mathscr{G}$ give the same functions between each pair of stalks $\mathscr{F}_{p},\mathscr{G}_{p}$ then $\varphi_{1}=\varphi_{2}$.
+
+##### Solution
+
+Considerm $\varphi,\psi: \mathscr{F}\to \mathscr{G}$ such that $\varphi_{p}=\psi_{p}$ for all $p\in X$. Then we see that $$\tilde{\varphi}_{U}=\tilde{\psi}_{U}: \prod_{p\in U} \mathscr{F}_{p}\to \prod_{p\in U} \mathscr{G}$$
+for all $U\in \mathcal{T}_{X}$. Moreover we have the following commutative diagram.
+
+```tikz
+\usepackage{tikz-cd}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\begin{document}
+  
+\begin{tikzcd}[scale=1,transform shape,column sep=6em, row sep=4em,cells={nodes={scale=1}},every label/.append style={font=\small},arrows={line width=0.7pt}]
+
+{\mathcal{F}(U)}
+	\arrow[r,"\varphi_U",bend left=5]
+	\arrow[r,"\psi_U"', bend right=5]
+	\arrow[d,"j_U"']
+& {\mathcal{G}(U)}
+	\arrow[d,"\iota_U",hook]
+\\ 
+
+{\prod_{p\in U} \mathcal{F}_p}
+	\arrow[r,"{\tilde{\varphi}_U=\tilde{\psi}_U}"']
+& {\prod_{p\in U} \mathcal{G}_p}
+
+\end{tikzcd} 
+
+\end{document}
+```
+We know that for all $x\in \mathscr{F}(U)$, $$ \iota_{U}(\varphi_{U}(x))=\tilde{\varphi}_{U}(j_{U}(x))=\tilde{\psi}_{U}(j_{U}(x))=\iota_{U}(\psi_{U}(x)). $$
+Since $\iota_{U}$ is injective, we have $\varphi_{U}(x)=\psi_{U}(x)$ for all $x\in U$, so we conclude that $\varphi_{U}=\psi_{U}$ for all $U\in \mathcal{T}_{X}$, so $\varphi=\psi$.
+
+---
+
+### Exercise 2.4.D
+
+*Tricky: Isomorphisms are determined by stalks*
+
+Show that a morphism of sheaves of sets is an isomorphism if and only if it induces an isomorphism of all stalks.
+
+##### Solution
+
+($\quad\Longrightarrow\quad$) Suppose $(\varphi,\psi)$ is an isomorphism pair between $\mathscr{F}$ and $\mathscr{G}$. Then $\psi\varphi=\mathrm{id}_{\mathscr{F}}$ and $\varphi \psi=\mathrm{id}_{\mathscr{G}}$, so taking the stalks we see that $$  \psi_{p}\varphi_{p}=(\psi\varphi) _{p}= (\mathrm{id}_{\mathscr{F}}) _{p}= \mathrm{id}_{\mathscr{F}_{p}} \quad \text{and}\quad \varphi_{p}\psi_{p}=(\varphi \psi) _{p} = (\mathrm{id}_{\mathscr{G}}) _{p } = \mathrm{id}_{\mathscr{G}_{p}},  $$
+so we have $\mathscr{F}_{p}\cong \mathscr{G}_{p}$ for all $p\in X$.
+
+($\quad\Longleftarrow\quad$) Suppose $\left\{ \varphi_{p}: \mathscr{F}_{p}\to \mathscr{G}_{p} \right\}_{p\in X}$ are isomorphisms between stalks induced by $\varphi: \mathscr{F}\to \mathscr{G}$. For any $U\in \mathcal{T}_{X}$ let $x,y\in \mathscr{F}(U)$. Consider the following diagram:
+```tikz
+\usepackage{tikz-cd}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\begin{document}
+  
+\begin{tikzcd}[scale=1,transform shape,column sep=6em, row sep=4em,cells={nodes={scale=1}},every label/.append style={font=\small},arrows={line width=0.7pt}]
+
+{\mathcal{F}(U)}
+	\arrow[r,"\varphi_U"]
+	\arrow[d,"i_U"',hook]
+& {\mathcal{G}(U)}
+	\arrow[d,"j_U",hook]
+\\ 
+
+{\prod_{p\in U} \mathcal{F}_p}
+	\arrow[r,"{\tilde{\varphi}_U}"']
+& {\prod_{p\in U} \mathcal{G}_p}
+
+\end{tikzcd} 
+
+\end{document}
+```
+If $\varphi_{U}(x)=\varphi_{U}(y)$ then $$  i_{U}(x) = \tilde{\varphi}_{U}^{-1}(j_{U}(x) ) = \tilde{\varphi}_{U}^{-1}(j_{U}(y) ) = i_{U}(y) ,  $$
+and since $i_{U}$ is injective we see that $x=y$, so $\varphi_{U}$ is injective as well. Suppose $g\in \mathscr{G}(U)$. We see that for every $p\in U$ there is $U_{p}\subseteq U$ and $f_{p}\in \mathscr{F}(U_{p})$ such that $$  \tilde{\varphi}_{U}([f_{p},U_{p}] _{p}) _{p\in U} = ([g,U] _{p}) _{p\in U}. $$
+This means that $\varphi_{U_{p}}(f_{p})=g\vert_{U_{p}}$ for all $p\in U$. To show that $f_{p}\vert_{U_{p}\cap U_{q}}=f_{q}\vert_{U_{p}\cap U_{q}}$ for all $p,q\in U$, notice that $$\varphi_{U_{p}\cap U_{q}}(f_{p}\vert_{U_{p}\cap U_{q}})=\varphi_{p}(f_{p})\vert_{U_{p}\cap U_{q}}   = g\vert_{U_{p}\cap U_{q}} = \varphi_{q}(f_{q}) \vert_{U_{p}\cap U_{q}} = \varphi_{U_{p}\cap U_{q}}(f_{q}\vert_{U_{p}\cap U_{q}} ),  $$
+and since $\varphi_{U_{p}\cap U_{q}}$ is injective we conclude that $f_{p}\vert_{U_{p}\cap U_{q}}=f_{q}\vert_{U_{p}\cap U_{q}}$. Then we obtain $f\in \mathscr{F}(U)$ such that $f\vert_{U_{p}}=f_{p}$ for all $p\in U$. Then $$  \varphi_{U}(f)\vert_{U_{p}}  = \varphi_{U_{p}}(f\vert_{U_{p}} ) = g\vert_{U_{q}} , \quad \forall p\in U,   $$
+hence by identity axiom, we conclude that $\varphi_{U}(f)=g$, so $\varphi_{U}$ is surjective, hence bijective, for all $U\in \mathcal{T}_{X}$, and $\varphi: \mathscr{F}\to \mathscr{G}$.
+
+----
+
+### Exercise 2.4.E
+
+1. Show that [[#Exercise 2.4.A]] is false for general presheaves.
+2. Show that [[#Exercise 2.4.C]] is false for general presheaves.
+3. Show that [[#Exercise 2.4.D]] is false for general presheaves.
+
+##### Solution
+
+#d
+
+---
+
+### Exercise 2.4.F
+
+Show that sheafification is unique up to unique isomorphism, assuming it exists. Show that if $\mathscr{F}$ is a sheaf, then the sheafification is $\mathrm{id}_{\mathscr{F}}$.
+
+##### Solution
+
+Suppose $\mathscr{F}$ has two sheafifications $(\mathscr{F}_{1},\operatorname{sh}_{1})$ and $(\mathscr{F}_{2},\operatorname{sh}_{2})$. Then there are unique maps $f: \mathscr{F}_{1}\to \mathscr{F}_{2}$ and $g: \mathscr{F}_{2}\to \mathscr{F}_{1}$ such that $f\operatorname{sh}_{1}=\operatorname{sh}_{2}$ and $g\operatorname{sh}_{2}=\operatorname{sh}_{1}$. Then composing them we see that $gf: \mathscr{F}_{1}\to \mathscr{F}_{1}$ and $fg: \mathscr{F}_{2}\to \mathscr{F}_{2}$ which commute with the respective sheafification maps. By uniqueness, we see that $gf=\mathrm{id}_{\mathscr{F}_{1}}$ and $fg=\mathrm{id}_{\mathscr{F}_{2}}$. Therefore the two sheafifications are isomorphic.
+
+If $\mathscr{F}$ is a sheaf then for any map $f: \mathscr{F}\to \mathscr{G}$ of sheaves there is a unique $f: \mathscr{F}\to \mathscr{G}$ such that $f\operatorname{id}_{\mathscr{F}}=f$. Since the sheafification is unique upto isomorphism we see that the sheafification of a sheaf is itself.
+
+----
+
+### Exercise 2.4.G
+
+*Easy: Sheafification is a functor*
+
+Assume for now that sheafification exists. Use the universal property to show that for any morphism of presheaves $\varphi: \mathscr{F}\to \mathscr{G}$, we get a natural induced morphism of sheaves $\varphi^{\text{sh}}: \mathscr{F}^{\text{sh}}\to \mathscr{G}^{\text{sh}}$. Show that sheafification is a functor from presheaves on $X$ to sheaves on $X$.
+
+##### Solution
+
+Given a morphism $\varphi: \mathscr{F}\to \mathscr{G}$ of presheaves, can compose with $\operatorname{sh}_{\mathscr{F}}$ to get a morphism $\mathscr{F}\to \mathscr{G}^{\mathrm{sh}}$ which passes through $\operatorname{sh}_{\mathscr{G}}$ to give a map $\varphi^{\mathrm{sh}}: \mathscr{F}^{\mathrm{sh}}\to \mathscr{G}^{\mathrm{sh}}$ of sheaves. Moreover, the following diagram commutes, so we have composition.
+```tikz
+\usepackage{tikz-cd}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\begin{document}
+  
+\begin{tikzcd}[scale=1,transform shape,column sep=6em, row sep=4em,cells={nodes={scale=1}},every label/.append style={font=\small},arrows={line width=0.7pt}]
+
+\mathcal{F}
+	\arrow[r,"f"]
+	\arrow[d,"{\operatorname{sh}_\mathcal{F}}"']
+& \mathcal{G}
+	\arrow[r,"g"]
+	\arrow[d,"{\operatorname{sh}_\mathcal{G}}"]
+& \mathcal{H}
+	\arrow[d,"{\operatorname{sh}_\mathcal{H}}"]
+\\ 
+
+\mathcal{F}^\mathrm{sh}
+	\arrow[r,"f^\mathrm{sh}"']
+& \mathcal{G}^\mathrm{sh}
+	\arrow[r,"g^\mathrm{sh}"']
+& \mathcal{H}^\mathrm{sh}
+
+\end{tikzcd} 
+
+\end{document}
+```
+Identity is carried over trivially. Therefore sheafification is a functor $(-)^{\mathrm{sh}}: \operatorname{PSh}(X)\to \operatorname{Sh}(X)$.
+
+---
+
+### Exercise 2.4.H
+
+*Easy*
+
+Show that $\mathscr{F}^{\text{sh}}$ forms a sheaf.
+
+##### Solution
+
+$$  \mathscr{F}^{\mathrm{sh}} (U) \coloneqq \left\{ (f_{p}\in \mathscr{F}_{p}) _{p \in U} \mid \exists \text{ cover }\left\{ U_{i} \right\}_{i\in I} \text{ and } \left\{ f_{i}\in \mathscr{F}(U_{i})  \right\}_{i\in I} : \forall p\in U,\, p\in U_{i}\implies f_{i}\mapsto f_{p} \right\}.  $$
+We define the restriction map by taking a subfamily of germs: $$  \operatorname{res}_{U,V} : \begin{cases}  \mathscr{F}^{\mathrm{sh}}(U) \to \mathscr{F}^{\mathrm{sh}}(V) \\ (f_{p}) _{p\in U}\mapsto (f_{p}) _{p\in V}  \end{cases}  $$
+This trivially is a presheaf. Given $(f_{p}),(g_{p})\in \mathscr{F}^{\mathrm{sh}}(U)$ and a cover $\left\{ U_{i} \right\}_{i\in I}$ of $U$ such that $(f_{p})_{p\in U_{i}}=(g_{p})_{p\in U_{i}}$ for all $i\in I$, let $p\in U_{i}$. There is $i\in I$ such that $p \in U_{i}$, so $(f_{p})_{p\in U_{i}}=(g_{p})_{p\in U_{i}}$ hence $f_{p}=g_{p}$ for all $p\in U$, so $(f_{p})=(g_{p})$. Moreover, if we have $\left\{ (f_{p}^{i})_{p\in U_{i}} \right\}_{i\in I}$ defined such that $f_{p}^{i}=f_{p}^{j}$ for all $p\in U_{i}\cap U_{j}$, then we can define $(f_{p})_{p\in U}$ by letting $f_{p}\coloneqq f_{p}^{i}$ for some $i\in I$ such that $p\in U_{i}$. Therefore we conclude that $\mathscr{F}^{\mathrm{sh}}$ is a sheaf.
+
+---
+
+### Exercise 2.4.I
+
+*Easy*
+
+Describe a natural map of presheaves $\mathrm{sh}: \mathscr{F}\to \mathscr{F}^{\text{sh}}$.
+
+##### Solution
+
+Consider the canonical map $\mathscr{F}(U)\to \prod_{p\in U} \mathscr{F}_{p}$. The image is contained in $\mathscr{F}^{\mathrm{sh}}(U)$, so we get a map $\operatorname{sh}_{U}: \mathscr{F}(U)\to \mathscr{F}^{\mathrm{sh}}(U)$ by corestriction. Also these maps commute with restrictions because the germ of a restriction is the same original germ. Therefore we have a morphism $\operatorname{sh}: \mathscr{F}\to \mathscr{F}^{\mathrm{sh}}$.
+
+---
+
+### Exercise 2.4.J
+
+Show that the map $\mathrm{sh}$ satisfies the universal property of sheafification (Definition 2.4.5).
+
+##### Solution
+
+Earlier exercises show that the map $\operatorname{sh}_{\mathscr{G}}: \mathscr{G}\to \mathscr{G}^{\mathrm{sh}}$ is an isomorphism by showing that all maps $\operatorname{sh}_{\mathscr{G}U}$ are [[#Exercise 2.4.A|injective]] and [[#Exercise 2.4.B|surjective]]. Therefore we show that sheafification is a functor, i.e. that for each map $\varphi: \mathscr{F}\to \mathscr{G}$ of presheaves there is a map $\varphi^{\mathrm{sh}}: \mathscr{F}^{\mathrm{sh}}\to \mathscr{G}^{\mathrm{sh}}$ of sheaves, and that this is the unique map such that the following diagram commutes.
+```tikz
+\usepackage{tikz-cd}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\begin{document}
+  
+\begin{tikzcd}[scale=1,transform shape,column sep=6em, row sep=4em,cells={nodes={scale=1}},every label/.append style={font=\small},arrows={line width=0.7pt}]
+
+\mathcal{F}
+	\arrow[r,"\varphi"]
+	\arrow[d,"{\operatorname{sh}_\mathcal{F}}"']
+& \mathcal{G}
+	\arrow[d,"{\operatorname{sh}_\mathcal{G}}"]
+\\ 
+
+\mathcal{F}^\mathrm{sh}
+	\arrow[r,"{\varphi^\mathrm{sh}}"']
+& \mathcal{G}^\mathrm{sh}
+
+\end{tikzcd} 
+
+\end{document}
+```
+
+For all $U\in \mathcal{T}_{X}$, the map $\tilde{\varphi}_{U}: \prod \mathscr{F}_{p}\to \prod \mathscr{G}_{p}$ can be restricted to $\mathscr{F}^{\mathrm{sh}}(U)$, and for any $(f_{p})_{p\in U}\in \mathscr{F}^{\mathrm{sh}}(U)$, the image $\tilde{\varphi}_{U}(f_{p})_{p\in U}=(\varphi_{p}(f_{p}))_{p\in U}$ consists of compatible germs since for each $p\in U$ there is $U_{p}\subseteq U$ such that $p\in U$ and there is $f^{p}\in \mathscr{F}(U_{p})$ such that $f^{p}\mapsto f_{p}$. Therefore $\varphi_{p}(f_{p}) \mathrel{\unicode{x21A4}} \varphi_{U_{p}}(f^{p})$ and we have compatible germs $(\varphi_{p}(f_{p}))_{p\in U}\in \mathscr{G}^{\mathrm{sh}}(U)$. Therefore we get $\varphi^{\mathrm{sh}}_{U}: \mathscr{F}^{\mathrm{sh}}(U)\to \mathscr{G}^{\mathrm{sh}}(U)$. This mapping trivially commutes with the restrictions, and therefore sheafification is a functor.
+
+Now suppose there is a map $\psi: \mathscr{F}^{\mathrm{sh}}\to \mathscr{G}^{\mathrm{sh}}$ of sheaves such that this diagram commutes.
+```tikz
+\usepackage{tikz-cd}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\begin{document}
+  
+\begin{tikzcd}[scale=1,transform shape,column sep=6em, row sep=4em,cells={nodes={scale=1}},every label/.append style={font=\small},arrows={line width=0.7pt}]
+
+\mathcal{F}
+	\arrow[r,"\varphi"]
+	\arrow[d,"{\operatorname{sh}_\mathcal{F}}"']
+& \mathcal{G}
+	\arrow[d,"{\operatorname{sh}_\mathcal{G}}"]
+\\ 
+
+\mathcal{F}^\mathrm{sh}
+	\arrow[r,"\psi",bend left=10]
+	\arrow[r,"{\varphi^\mathrm{sh}}"',bend right=10]
+& \mathcal{G}^\mathrm{sh}
+
+\end{tikzcd} 
+
+\end{document}
+```
+For any $U \in \mathcal{T}_{X}$ and any $(f_{p})_{p\in U}\in \mathscr{F}^{\mathrm{sh}}(U)$, there is a cover $\left\{ U_{i} \right\}_{i\in I}$ of $U$ and $\left\{ f^{i}\in \mathscr{F}(U_{i}) \right\}_{i\in I}$ such that the germ of $f^{i}$ is $f_{p}$ for all $p\in U_{i}$. Therefore restricting to each $U_{i}$ we see that $$  \psi_{U_{i}}(f_{p}) _{p\in U_{i}} = \psi_{U_{i}}(\operatorname{sh}_{\mathscr{F}U_{i}} (f^{i}) ) = \operatorname{sh}_{\mathscr{G}U_{i}} (\varphi_{U_{i}}(f^{i}) ) = ([\varphi_{U_{i}}(f^{i}),U_{i}] _{p}) _{p\in U_{i}} = (\varphi_{p}(f_{p}) ) _{p\in U_{i}}= \varphi^{\mathrm{sh}}_{U_{i}}(f_{p}) _{p\in U_{i}}.  $$
+Since $\left\{ U_{i} \right\}_{i\in I}$ is a cover of $U$ we see that $\psi_{U}=\varphi^{\mathrm{sh}}_{U}$. Therefore $\psi=\varphi^{\mathrm{sh}}$ and the induced map is unique, hence $(\mathscr{F}^{\mathrm{sh}},\varphi^{\mathrm{sh}})$ satisfies the universal property of sheafification.
+
+---
+
+### Exercise 2.4.K
+
+*Useful, not just for category-lovers*
+
+Show that the sheafification functor is left-adjoint to the forgetful functor from sheaves on $X$ to presheaves on $X$.
+
+##### Solution
+
+Let $\mathscr{F}$ and $\mathscr{G}$ be a presheaf and a sheaf on $X$. We show that $\mathrm{Hom}_{\mathsf{Sh}_{X}}(\mathscr{F}^{\mathrm{sh}}, \mathscr{G})\cong \mathrm{Hom}_{\mathsf{PSh}_{X}}(\mathscr{F}, \mathscr{G})$ naturally in $\mathscr{F}$ and $\mathscr{G}$. We have a map $\operatorname{sh}_{\mathscr{F}}^{\ast}: \mathrm{Hom}_{\mathsf{Sh}_{X}}(\mathscr{F}^{\mathrm{sh}}, \mathscr{G})\to \mathrm{Hom}_{\mathsf{PSh}_{X}}(\mathscr{F}, \mathscr{G})$. By the universal property we know that any element in the codomain comes from a unique element in the domain, hence this map is a bijection.
+
+To show naturality in $\mathscr{F}$, let $\mathscr{H}$ be a presheaf and $\varphi: \mathscr{F}\to \mathscr{H}$ and $f: \mathscr{H}^{\mathrm{sh}}\to \mathscr{G}$ be morphisms. We show that $f \operatorname{sh}_{\mathscr{H}}\varphi=f\varphi^{\mathrm{sh}}\operatorname{sh}_{\mathscr{F}}$. For any $U\in \mathcal{T}_{X}$ and $x\in \mathscr{F}(U)$, $$  f_{U} \varphi^{\mathrm{sh}}_{U}\operatorname{sh}_{\mathscr{F}U} (x) = f_{U} \varphi^{\mathrm{sh}}_{U}(x_{p}) _{p\in U} = f_{U}(\varphi_{p}(x_{p}) ) _{p\in U} = f_{U}\operatorname{sh}_{\mathscr{H}U} \varphi_{U}(x) .      $$
+Therefore the bijection $\operatorname{sh}_{\mathscr{F}}^{\ast}$ is natural in $\mathscr{F}$.
+```tikz
+\usepackage{tikz-cd}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\begin{document}
+  
+\begin{tikzcd}[scale=1,transform shape,column sep=6em, row sep=4em,cells={nodes={scale=1}},every label/.append style={font=\small},arrows={line width=0.7pt}]
+
+{\mathrm{Hom}(\mathcal{H}^{\mathrm{sh}}, \mathcal{G})}
+	\arrow[r,"{\operatorname{sh}_{\mathcal{F}}^{\ast}}"]
+	\arrow[d,"\varphi^{\mathrm{sh}\ast}"']
+& {\mathrm{Hom}(\mathcal{H}, \mathcal{G})}
+	\arrow[d,"{\varphi^{\ast}}"]
+\\ 
+
+{\mathrm{Hom}(\mathcal{F}^{\mathrm{sh}}, \mathcal{G})}
+	\arrow[r,"{\operatorname{sh}_{\mathcal{H}}^{\ast}}"']
+& {\mathrm{Hom}(\mathcal{F}, \mathcal{G})}
+
+\end{tikzcd} 
+
+\end{document}
+```
+ 
+
+To show naturality in $\mathscr{G}$, let $\mathscr{H}$ be a sheaf and $\varphi: \mathscr{G}\to \mathscr{H}$ and $f: \mathscr{F}^{\mathrm{sh}}\to \mathscr{G}$ be morphisms. We clearly see that $\varphi_{\ast }(\operatorname{sh}_{\mathscr{F}} ^{\ast }(f) )=\varphi f\operatorname{sh}_{\mathscr{F}} = \operatorname{sh}_{\mathscr{F}} ^{\ast }(\varphi_{\ast }(f) )$, so the bijection $\operatorname{sh}_{\mathscr{F}}^{\ast}$ is natural in $\mathscr{G}$ too.
+```tikz
+\usepackage{tikz-cd}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\begin{document}
+  
+\begin{tikzcd}[scale=1,transform shape,column sep=6em, row sep=4em,cells={nodes={scale=1}},every label/.append style={font=\small},arrows={line width=0.7pt}]
+
+{\mathrm{Hom}(\mathcal{F}^{\mathrm{sh}}, \mathcal{G})}
+	\arrow[r,"{\operatorname{sh}_{\mathcal{F}}^{\ast}}"]
+	\arrow[d,"{\varphi_{\ast}}"']
+& {\mathrm{Hom}(\mathcal{F}, \mathcal{G})}
+	\arrow[d,"{\varphi_{\ast}}"]
+\\ 
+
+{\mathrm{Hom}(\mathcal{F}^{\mathrm{sh}}, \mathcal{H})}
+	\arrow[r,"{\operatorname{sh}_{\mathcal{H}}^{\ast}}"']
+& {\mathrm{Hom}(\mathcal{F}, \mathcal{H})}
+
+\end{tikzcd} 
+
+\end{document}
+```
+
+Therefore the sheafification functor $\mathsf{PSh}_{X}\to \mathsf{Sh}_{X}$ is left adjoint to the forgetful functor $\mathsf{Sh}_{X}\to \mathsf{PSh}_{X}$.
+
+---
+
+### Exercise 2.4.L
+
+Show that $\mathrm{sh}: \mathscr{F}\to \mathscr{F}^{\text{sh}}$ induces an isomorphism on stalks.
+
+##### Solution
+
+We use the universal property of stalks to show that $\mathscr{F}_{p}=\mathscr{F}^{\mathrm{sh}}_{p}$ for all $p\in X$. Let $\mathcal{T}_{p}$ be the open sets containing $p$, and suppose we have a map $f^{U}: \mathscr{F}^{\mathrm{sh}}(U)\to X$ for all $U\in \mathcal{T}_{p}$ such that $f^{U}\vert_{U\cap V}=f^{V}\vert_{U\cap V}$. Define the stalk projections $\mathscr{F}^{\mathrm{sh}}(U)\to \mathscr{F}_{p}$ by $(x_{p})_{p\in U}\mapsto x_{p}$. Then we can define a map $f^{p}: \mathscr{F}_{p}\to X$ given by $f^{p}[x,U]\coloneqq f^{U}(x)$, which is well-defined and composes with the stalk projection to give $f^{U}$. If we have any other map $g: \mathscr{F}_{p}\to X$ that composes with stalk projections to give $f^{U}$, then we see that for any germ $x_{p}\in \mathscr{F}_{p}$ there is some $U\in \mathcal{T}_{p}$ and $x\in \mathscr{F}^{\mathrm{sh}}(U)$ such that $x_{p}$ is the germ of $x$. Then $g(x_{p})=f^{U}(x)=f^{p}[x,U]=f^{p}(x_{p})$. Therefore $g=f^{p}$. Therefore $$  \mathscr{F}_{p} = \varinjlim _{\mathcal{T}_{p}^{\mathrm{op}}} \mathscr{F}^{\mathrm{sh}}(U) . $$
+Now we show that under this construction $\operatorname{sh}_{\mathscr{F}p}=\operatorname{id}_{\mathscr{F}_{p}}$. For any $x_{p}\in \mathscr{F}_{p}$, there is $U\in \mathcal{T}_{p}$ and $x\in \mathscr{F}(U)$ such that $x_{p}=[x,U]_{p}$. The following diagram commutes for all $U\in \mathcal{T}_{X}$.
+```tikz
+\usepackage{tikz-cd}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\begin{document}
+  
+\begin{tikzcd}[scale=1,transform shape,column sep=6em, row sep=4em,cells={nodes={scale=1}},every label/.append style={font=\small},arrows={line width=0.7pt}]
+
+\mathcal{F}(U)
+	\arrow[r,"{\operatorname{sh}_{\mathcal{F}U}}"]
+	\arrow[d]
+& \mathcal{F}^\mathrm{sh}(U)
+	\arrow[d]
+\\ 
+
+\mathcal{F}_p
+	\arrow[r,"{\operatorname{sh}_{\mathcal{F}p}}"']
+& \mathcal{F}_p
+
+\end{tikzcd} 
+
+\end{document}
+```
+Therefore $\operatorname{sh}_{\mathscr{F}p}(x_{p})$ is the germ of $([x,U]_{q})_{q\in U}$ at $p$, which is precisely $x_{p}$.
+
+---
+
+### Exercise 2.4.M
+
+Suppose $\varphi: \mathscr{F}\to \mathscr{G}$ is a morphism of sheaves of sets on a topological space X. Show that the following are equivalent.
+1. $\varphi$ is a monomorphism in the category of sheaves.
+2. $\varphi$ is injective on the level of stalks: $\varphi_{p}: \mathscr{F}_{p}\to \mathscr{G}_{p}$ is injective for all $p\in X$.
+3. $\varphi$ is injective on the level of open sets: $\varphi_{U}: \mathscr{F}(U)\to \mathscr{G}(U)$ is injective for all open $U\subseteq X$.
+
+##### Solution
+
+($1\Rightarrow 3$) Suppose $\varphi_{U}$ is not injective for some $U\in \mathcal{T}_{X}$, witnessed by $x,y\in \mathscr{F}(U)$. Let $\underline{1}$ be the terminal sheaf (with $1\coloneqq\left\{ 0 \right\}$) and consider two morphisms $\underline{x}, \underline{y}: \underline{1}\to \mathscr{F}$ such that $\underline{x}_{U}(0)=x$ and $\underline{y}_{U}(0)=y$. Then we see that $\underline{x}\ne \underline{y}$ by $\varphi  \underline{x}=\varphi  \underline{y}$, so $\varphi$ is not a monomorphism of sheaves.
+
+($3\Rightarrow 2$) Suppose $\varphi_{U}$ is injective for all $U\in \mathcal{T}_{X}$, and suppose $\varphi_{p}(x_{p})=\varphi_{p}(y_{p})$. Then there is some $U\in \mathcal{T}_{p}$ with $x,y\in \mathscr{F}(U)$ such that $[\varphi_{U}(x),U]_{p}=[\varphi_{U}(x),U]_{p}$, which means that there is $V\in \mathcal{T}_{p}$ such that $$  \varphi_{U\cap  V}(x\vert_{U\cap V}) = \varphi_{U}(x) \vert_{U\cap V} = \varphi_{U}(y) \vert_{U\cap V} =\varphi_{U\cap V}(y\vert_{U\cap V} ),    $$
+so $x\vert_{U\cap V}=y\vert_{U\cap V}$ where $U\cap V\in \mathcal{T}_{p}$. Therefore $x_{p}=y_{p}$.
+
+($2\Rightarrow 1$) Suppose $\varphi_{p}$ is injective for all $p$ and there are maps $\alpha,\beta: \mathscr{H}\to \mathscr{F}$ such that $\varphi\alpha=\varphi \beta$. Then for all $p\in X$, we see that $\varphi_{p}\alpha_{p}=\varphi_{p}\beta_{p}$ since taking stalk is functorial. Since $\varphi_{p}$ is injective, hence a monomorphism, we see that $\alpha_{p}=\beta_{p}$ for all $p\in X$, [[#Exercise 2.4.C|hence]] $\alpha=\beta$.
+
+---
+
+### Exercise 2.4.N
+
+Continuing the notation of the previous exercise, show that the following are equivalent.
+1. $\varphi$ is an epimorphism in the category of sheaves.
+2. $\varphi$ is surjective on the level of stalks: $\varphi_{p}: \mathscr{F}_{p}\to \mathscr{G}_{p}$ is surjective for all $p \in X$.
+
+##### Solution
+
+($\quad\Longrightarrow\quad$) Suppose $\varphi_{p}$ is not surjective. Let $2\coloneqq\left\{ 0,1 \right\}$ and consider the characteristic function $\chi_{\operatorname{im}(\varphi_{p})}: \mathscr{G}_{p}\to 2$ and the skyscraper $i_{p,\ast}2$, and the constant $1$ map $\underline{1}:\mathscr{G}_{p}\to 2$. Define $\alpha,\beta: \mathscr{G}\to i_{p,\ast}2$ by $$  \begin{cases}  \alpha_{U}: x \mapsto 1  & \text{if } p\in U\\ \beta_{U}: x\mapsto \chi_{\operatorname{im}(\varphi_{p})}[x,U] _{p}  & \text{if }p\in U   \end{cases}  $$
+```tikz
+\usepackage{tikz-cd}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\begin{document}
+  
+\begin{tikzcd}[scale=1,transform shape,column sep=6em, row sep=4em,cells={nodes={scale=1}},every label/.append style={font=\small},arrows={line width=0.7pt}]
+
+\mathcal{G}(U)
+	\arrow[r,"\alpha_U"]
+	\arrow[d]
+& i_{p,\ast}2(U) 
+	\arrow[d]
+& \mathcal{G}(U)
+	\arrow[r,"\beta_U"]
+	\arrow[d]
+& i_{p,\ast}2(U) 
+	\arrow[d]
+\\ 
+
+\mathcal{G}(V)
+	\arrow[r,"\alpha_V"']
+& i_{p,\ast}2(V)
+& \mathcal{G}(V)
+	\arrow[r,"\beta_V"']
+& i_{p,\ast}2(V)
+
+\end{tikzcd} 
+
+\end{document}
+```
+Let $V\hookrightarrow U$. The diagram on the left always commutes. If $p \not\in U$, then the right diagram trivially commutes. If $p\in U\not\in V$, then again the diagram trivially commutes. If $p\in V$ then $[x\vert_{V},V]_{p}=[x,U]_{p}$ then so the diagram again commutes. Therefore $\alpha,\beta$ are morphisms of sheaves and $\alpha\ne \beta$. But we see by the construction that $\alpha_{p}\varphi_{p}=\beta_{p}\varphi_{p}$ since both are constant $1$, and also $\alpha_{q}\varphi_{q}=\beta _q\varphi_{q}$ for all $q\ne p$. Therefore $(\alpha\varphi)_{q}=(\beta\varphi)_{q}$ for all $q\in X$. [[#Exercise 2.4.C|Therefore]] $\alpha\varphi=\beta\varphi$, so $\varphi$ is not epi.
+
+($\quad\Longleftarrow\quad$) If $\varphi_{p}$ is surjective, hence epi for all $p$, and there are $\alpha,\beta: \mathscr{G}\to \mathscr{H}$ such that $\alpha\varphi=\beta\varphi$ then we see that $\alpha_{p}\varphi_{p}=\beta_{p}\varphi_{p}$, hence $\alpha_{p}=\beta_{p}$ for all $p\in X$, hence $\alpha=\beta$, so $\varphi$ is epi.
+
+---
+
+### Exercise 2.4.O
+
+*Enlightening*
+
+Show that $\operatorname{exp} :\mathcal{O}_{X}\to \mathcal{O}_{X}^{\ast}$ describes $\mathcal{O}_{X}^{\ast}$ as a quotient sheaf of $\mathcal{O}_{X}$. Find an open set on which this map is not surjective.
 
 ##### Solution
 
