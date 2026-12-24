@@ -361,7 +361,7 @@ is injective.
 
 ##### Solution
 
-The stalks being colimits gives us maps $\begin{cases} \mathscr{F}(U)\to \mathscr{F}_{p} \\ x \mapsto [x,U]_{p} \end{cases}$ which gives us a map $\mathscr{F}(U)\to \prod \mathscr{F}_{p}$, defined by $x\mapsto([x,U]_{p})_{p\in U}$. Suppse we have $x,y\in \mathscr{F}(U)$ such that $([x,U]_{p})_{p\in U}=([y,U]_{p})_{p\in U}$. Then $[x,U]_{p}=[y,U]_{p}$ for all $p\in U$. Then for all $p\in U$ there is $V_{p}\subseteq U$ such that $p\in V_{p}$ and $\operatorname{res}_{U,V_{p}}(x)=\operatorname{res}_{U,V_{p}}(y)$. Since $\left\{ V_{p} \right\}_{p\in U}$ forms a cover of $U$, so $x=y$. Therefore the map is injective. This holds for any separated presheaf with values in any category with a forgetful functor to $\mathsf{Set}$.
+The stalks being colimits give us maps $\begin{cases} \mathscr{F}(U)\to \mathscr{F}_{p} \\ x \mapsto [x,U]_{p} \end{cases}$ which gives us a map $\mathscr{F}(U)\to \prod \mathscr{F}_{p}$, defined by $x\mapsto([x,U]_{p})_{p\in U}$. Suppse we have $x,y\in \mathscr{F}(U)$ such that $([x,U]_{p})_{p\in U}=([y,U]_{p})_{p\in U}$. Then $[x,U]_{p}=[y,U]_{p}$ for all $p\in U$. Then for all $p\in U$ there is $V_{p}\subseteq U$ such that $p\in V_{p}$ and $\operatorname{res}_{U,V_{p}}(x)=\operatorname{res}_{U,V_{p}}(y)$. Since $\left\{ V_{p} \right\}_{p\in U}$ forms a cover of $U$, so $x=y$. Therefore the map is injective. This holds for any separated presheaf with values in any category with a forgetful functor to $\mathsf{Set}$.
 
 ---
 
@@ -582,7 +582,7 @@ Earlier exercises show that the map $\operatorname{sh}_{\mathscr{G}}: \mathscr{G
 \end{document}
 ```
 
-For all $U\in \mathcal{T}_{X}$, the map $\tilde{\varphi}_{U}: \prod \mathscr{F}_{p}\to \prod \mathscr{G}_{p}$ can be restricted to $\mathscr{F}^{\mathrm{sh}}(U)$, and for any $(f_{p})_{p\in U}\in \mathscr{F}^{\mathrm{sh}}(U)$, the image $\tilde{\varphi}_{U}(f_{p})_{p\in U}=(\varphi_{p}(f_{p}))_{p\in U}$ consists of compatible germs since for each $p\in U$ there is $U_{p}\subseteq U$ such that $p\in U$ and there is $f^{p}\in \mathscr{F}(U_{p})$ such that $f^{p}\mapsto f_{p}$. Therefore $\varphi_{p}(f_{p}) \mapsfrom \varphi_{U_{p}}(f^{p})$ and we have compatible germs $(\varphi_{p}(f_{p}))_{p\in U}\in \mathscr{G}^{\mathrm{sh}}(U)$. Therefore we get $\varphi^{\mathrm{sh}}_{U}: \mathscr{F}^{\mathrm{sh}}(U)\to \mathscr{G}^{\mathrm{sh}}(U)$. This mapping trivially commutes with the restrictions, and therefore sheafification is a functor.
+For all $U\in \mathcal{T}_{X}$, the map $\tilde{\varphi}_{U}: \prod \mathscr{F}_{p}\to \prod \mathscr{G}_{p}$ can be restricted to $\mathscr{F}^{\mathrm{sh}}(U)$, and for any $(f_{p})_{p\in U}\in \mathscr{F}^{\mathrm{sh}}(U)$, the image $\tilde{\varphi}_{U}(f_{p})_{p\in U}=(\varphi_{p}(f_{p}))_{p\in U}$ consists of compatible germs since for each $p\in U$ there is $U_{p}\subseteq U$ such that $p\in U$ and there is $f^{p}\in \mathscr{F}(U_{p})$ such that $f^{p}\mapsto f_{p}$. Therefore $\varphi_{p}(f_{p}) \mathrel{\unicode{x21A4}} \varphi_{U_{p}}(f^{p})$ and we have compatible germs $(\varphi_{p}(f_{p}))_{p\in U}\in \mathscr{G}^{\mathrm{sh}}(U)$. Therefore we get $\varphi^{\mathrm{sh}}_{U}: \mathscr{F}^{\mathrm{sh}}(U)\to \mathscr{G}^{\mathrm{sh}}(U)$. This mapping trivially commutes with the restrictions, and therefore sheafification is a functor.
 
 Now suppose there is a map $\psi: \mathscr{F}^{\mathrm{sh}}\to \mathscr{G}^{\mathrm{sh}}$ of sheaves such that this diagram commutes.
 ```tikz
@@ -788,6 +788,107 @@ Show that $\operatorname{exp} :\mathcal{O}_{X}\to \mathcal{O}_{X}^{\ast}$ descri
 ##### Solution
 
 #d
+
+---
+
+## Section 2.5. Recovering sheaves from a "sheaf on a base"
+
+### Exercise 2.5.A
+
+*Important*
+
+Make this precise. How can you recover a sheaf $\mathscr{F}$ from this partial informations?
+
+*Given a sheaf $\mathscr{F}$ on $X$ and a basis $\mathcal{B}$ of $X$. How can you recover $\mathscr{F}$ from* $$  \left\{ \mathscr{F}(B)  \mid  B\in \mathcal{B} \right\}\quad \text{and}\quad \left\{ \operatorname{res}_{B_{i},B_{j}} : \mathscr{F}(B_{i}) \to \mathscr{F}(B_{j}) \mid B_{j}\hookrightarrow  B_{i}\in \mathcal{B} \right\} ? $$
+
+##### Solution
+
+Given a point $p\in X$ and base $\mathcal{B}\subseteq \mathcal{T}_{X}$, let $\mathcal{B}_{p}\coloneqq \mathcal{B}\cap \mathcal{T}_{p}$ be the basis elements containing $p$. We claim that $\varinjlim_{B\in \mathcal{B}_{p}}\mathscr{F}(B)\cong \varinjlim_{U\in \mathcal{T}_{X}}\mathscr{F}(U)=\mathscr{F}_{p}$. Let the colimit projections be $\alpha^{p}_{U}: \mathscr{F}(U)\to \mathscr{F}_{p}$ and $\beta^{p}_{B}: \mathscr{F}(B)\to \varinjlim_{\mathcal{B}_{p}}\mathscr{F}(B)$ (or simply $\alpha_{U}$ and $\beta_{U}$). We will define $\gamma_{U}: \mathscr{F}(U)\to \varinjlim \mathscr{F}(B)$ such that $\gamma_{U}=\varphi_{V}\circ \operatorname{res}_{U,V}$ for all $V\hookrightarrow U\in \mathcal{T}_{p}$, such that there is a unique map $\iota: \varinjlim \mathscr{F}(B)\to \mathscr{F}_{p}$ with $\alpha_{U}=\iota \circ\gamma_{U}$ for all $U\in \mathcal{T}_{p}$.
+
+For $U\in \mathcal{T}_{p}$, defined $\gamma_{U}\coloneqq \beta_{B}\circ \operatorname{res}_{U,B}$ for some $U\supseteq B\in \mathcal{B}_{p}$. This is well-defined because if $U\supseteq B_{1},B_{2}\in \mathcal{B}_{p}$ then there is $B_{3}\subseteq B_{1}\cap B_{2}$ such that $\operatorname{res}_{B_{1},B_{3}}\circ \operatorname{res}_{U,B_{1}}=\operatorname{res}_{B_{2},B_{3}}\circ \operatorname{res}_{U,B_{2}}$. Then we see that $$\gamma_{U}= \beta_{B_{1}}\circ \operatorname{res}_{U,B_{1}}= \beta_{B_{3}}\circ\operatorname{res}_{B_{1},B_{3}}\circ\operatorname{res}_{U,B_{1}}=\beta_{B_{3}}\circ\operatorname{res}_{B_{2},B_{3}}\circ\operatorname{res}_{U,B_{2}}=\beta_{B_{1}}\circ\operatorname{res}_{U,B_{2}}.$$
+Moreover for $V\hookrightarrow U\in \mathcal{T}_{p}$ we see that $$  \gamma_{U}= \beta_{B}\circ \operatorname{res}_{U,B} = \beta_{B}\circ \operatorname{res}_{V,B} \circ \operatorname{res}_{U,V} = \gamma_{V}\circ \operatorname{res}_{U,V} ,  $$
+for some $B\in \mathcal{B}_{p}$ with $B\subseteq V$.
+
+The maps $\alpha_{B}: \mathscr{F}(B)\to \mathscr{F}_{p}$ for all $B\in \mathcal{B}_{p}$ induce a unique map $\iota: \varinjlim \mathscr{F}(B)\to \mathscr{F}_{p}$ such that $\alpha_{B}=\iota \circ \beta_{B}$ for all $B\in \mathcal{B}_{p}$. Then for any $U\in \mathcal{T}_{p}$ and $U\supseteq B\in \mathcal{B}_{p}$ we see that $$  \alpha_{U}=\alpha_{B}\circ \operatorname{res}_{U,B} = \iota \circ \beta_{B}\circ \operatorname{res}_{U,B} =\iota \circ \gamma_{U}.  $$
+Therefore $\varinjlim \mathscr{F}(B)$ also satisfies the property of $\varinjlim_{\mathcal{T}_{p}} \mathscr{F}(U)=\mathscr{F}_{p}$, hence $\varinjlim \mathscr{F}(B)\cong \mathscr{F}_{p}$. So we can recover $\prod_{p\in U} \mathscr{F}_{p}$ as $$\prod_{p\in U} \varinjlim_{B\in \mathcal{B}_{p}}\mathscr{F}(B).$$
+
+Also, $(x_{p})_{p\in U}\in \prod_{p\in U}\varinjlim_{p\in B}\mathscr{F}(B)$ has compatible germs if and only if there is a cover $\left\{ U_{i} \right\}_{i\in I}$ and $\left\{ x^{i}\in \mathscr{F}(U_{i}) \right\}$ such that $\alpha^{p}_{U_{i}}(x^{i})=x_{p}$ for all $p\in U$. Then for each $i\in I$ there is a cover $\left\{ B_{j} \right\}_{j\in J_{i}}$ of $U_{i}$, so we obtain a cover $\bigcup_{i\in I}\left\{ B_{j} \right\}_{j\in J_{i}}$ and $\left\{ \operatorname{res}_{U_{i},B_{j}}(x^{i}) \in \mathscr{F}(B_{j}) \mid j\in J_{i}, i\in I \right\}$ such that $\beta^{p}_{B_{j}}(\operatorname{res}_{U_{i},B_{j}}(x^{i}))=x_{p}$ for all $p\in B_{j}$. Therefore $(x_{p})_{p\in U}$ has compatible germs if and only if there is a cover $\left\{ B_{j} \right\}_{j\in J}$ of $U$ and $\left\{ x^{j}\in \mathscr{F}(B_{j}) \right\}_{j\in J}$ such that $\beta^{p}_{B_{j}}(x^{j})=x_{p}$ for all $p\in U$.
+
+---
+
+### Exercise 2.5.B
+
+Verify that $F(B)\to \mathscr{F}(B)$ is an isomorphism.
+
+##### Solution
+
+The proof is exactly analogous to [[#Exercise 2.4.A]] and [[#Exercise 2.4.B]].
+
+Consider the map $\beta^{B}:F(B)\to \prod_{p\in B} F_{p}$. If $\beta^{B}(x)=\beta^{B}(y)$ then $\beta^{p}_{B}(x)=\beta^{p}_{B}(y)$ for all $p\in B$, which means that for all $p\in B$ there is $B_{p}\subseteq B$ with $p\in B_{p}$ such that $x\vert_{B_{p}}=y\vert_{B_{p}}$. Therefore by the identity criterion on bases, we see that $x=y$ so $\beta^{U}$ is injective for all $U\in \mathcal{T}_{X}$.
+
+Let $(x_{p})_{p\in B}\in \mathscr{F}(B)$ have compatible germs. Then there is a cover $\left\{ B_{i} \right\}_{i\in I}$ of $B$ and $\left\{ x^{i}\in F(B_{i}) \right\}_{i\in I}$ such that $\beta^{p}_{B_{i}}(x^{i})=x_{p}$ if $p\in B_{i}$. Now suppose $B\subseteq B_{i}\cap B_{j}$. Then for any $p\in B$, we see that $\beta^{p}_{B}(x^{i}\vert_{B})=x_{p}=\beta^{p}_{B}(x^{j}\vert_{B})$, so $\beta^{B}(x^{i}\vert_{B})=\beta^{B}(x^{j}\vert_{B})$, and since $\beta^{B}$ have been shown to be injective, we conclude that $x^{i}\vert_{B}=x^{j}\vert_{B}$ for all $B\subseteq B_{i}\cap B_{j}$ and $i,j\in I$. Therefore by the gluing criterion we see that there is some $x\in F(B)$ such that $x^{i}=x\vert_{B_{i}}$ for all $i\in I$, and therefore $(x_{p})_{p\in B}=\beta^{B}(x)$, hence $\beta^{B}: F(B)\to \mathscr{F}(B)$ is surjective as well.
+
+---
+
+### Exercise 2.5.C
+
+*Important: Morphisms of sheaves correspond to morphisms of sheaves on a base*
+
+Suppose $\left\{ B_{i} \right\}_{i\in I}$ is a base for the topology of $X$. A morphism $F\to G$ of sheaves on the base is a collection of maps $F(B_{k})\to G(B_{k})$ such that the diagram
+```tikz
+\usepackage{tikz-cd}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\begin{document}
+  
+\begin{tikzcd}[scale=1,transform shape,column sep=6em, row sep=4em,cells={nodes={scale=1}},every label/.append style={font=\small},arrows={line width=0.7pt}]
+
+F(B_i)
+	\arrow[r,]
+	\arrow[d,"{\operatorname{res}_{B_{i},B_{j}}}"']
+& G(B_i)
+	\arrow[d,"{\operatorname{res}_{B_{i},B_{j}}}"]
+\\ 
+
+F(B_j)
+	\arrow[r]
+& G(B_j)
+
+\end{tikzcd} 
+
+\end{document}
+```
+commutes for all $B_{j}\hookrightarrow B_{i}$.
+
+1. Verify that a morphism of sheaves is determined by the induced morphism of sheaves on the base.
+2. Show that a morphism of sheaves on the base gives a morphism of the induced sheaves.
+
+##### Solution
+
+
+
+---
+
+### Exercise 2.5.D
+
+*Unimportant*
+
+Suppose a morphism $F\to G$ of sheaves on a base $\left\{ B_{i} \right\}_{i\in I}$ is surjective for all $B_{i}$. Then show that the corresponding morphism between the sheaves is an epimorphism.
+
+##### Solution
+
+---
+
+### Exercise 2.5.E
+
+*Important*
+
+Suppose $\left\{ U_{i} \right\}_{i\in I}$ is a cover of $X$ with sheaves $\left\{ \mathscr{F}_{i}\in \mathsf{Sh}_{U_{i}} \right\}_{i\in I}$ with isomorphisms $$\varphi_{ij}: \mathscr{F}_{i}\vert_{U_{i}\cap U_{j}}\xrightarrow{\sim} \mathscr{F}_{j}\vert_{U_{i}\cap U_{j}}$$
+which satisfy the cocycle condition, i.e. $\varphi_{jk}\circ\varphi_{ij}=\varphi_{ik}$ with all the maps restricted to $U_{i}\cap U_{j}\cap U_{k}$ for all $i,j,k\in I$. Then show that we can glue $\left\{ \mathscr{F}_{i} \right\}_{i\in I}$ into a sheaf $\mathscr{F}$ on $X$ (unique upto a unique isomorphism) with isomorphisms $\mathscr{F}\vert_{U_{i}}\xrightarrow{\sim} \mathscr{F}_{i}$ for all $i\in I$.
+
+##### Solution
+
+
 
 ---
 
